@@ -50,6 +50,11 @@ to docs, or any other relevant information.
   callbacks cannot mutate handlers or workflow details, invoke patches, or schedule workflow work.
   Patch activation callbacks also cannot use workflow randomness or issue workflow commands.
 
+### Fixed
+
+- Marked system Nexus envelope payloads so nested payloads continue to be encoded and decoded after
+  the envelope is stored in a generic payload field.
+
 ### [1.17.0] - 2026-07-13
 
 ### Added

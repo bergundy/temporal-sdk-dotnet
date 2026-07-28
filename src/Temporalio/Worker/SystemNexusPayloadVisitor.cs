@@ -11,6 +11,12 @@ namespace Temporalio.Worker
 {
     internal static partial class SystemNexusPayloadVisitor
     {
+        private const string TemporalSystemEndpoint = "__temporal_system";
+
+        private const string SystemPayloadMetadataKey = "__temporal_system_payload";
+
+        private static readonly ByteString SystemPayloadMetadataValue = ByteString.CopyFromUtf8("true");
+
         private static readonly BinaryProtoConverter ProtoPayloadConverter = new();
 
         internal delegate Task PayloadVisitor(Payload payload);
@@ -36,24 +42,9 @@ namespace Temporalio.Worker
             }
 
             payload = converted;
+            payload.Metadata[SystemPayloadMetadataKey] = SystemPayloadMetadataValue;
             return true;
         }
-
-        internal static Task<bool> TryVisitInputAsync(
-            string? endpoint,
-            Payload payload,
-            PayloadVisitor visitPayload,
-            PayloadsVisitor visitPayloads,
-            EnvelopeVisitor? visitEnvelope = null) =>
-            TryVisitAsync(endpoint, payload, visitPayload, visitPayloads, visitEnvelope);
-
-        internal static Task<bool> TryVisitOutputAsync(
-            string? endpoint,
-            Payload payload,
-            PayloadVisitor visitPayload,
-            PayloadsVisitor visitPayloads,
-            EnvelopeVisitor? visitEnvelope = null) =>
-            TryVisitAsync(endpoint, payload, visitPayload, visitPayloads, visitEnvelope);
 
         private static async Task VisitEnvelopeAsync<T>(
             Payload payload,
@@ -70,11 +61,18 @@ namespace Temporalio.Worker
             payload.Metadata.Clear();
             payload.Metadata["encoding"] = ByteString.CopyFromUtf8("binary/protobuf");
             payload.Metadata["messageType"] = ByteString.CopyFromUtf8(message.Descriptor.FullName);
+            payload.Metadata[SystemPayloadMetadataKey] = SystemPayloadMetadataValue;
             payload.Data = message.ToByteString();
             if (visitEnvelope != null)
             {
                 await visitEnvelope(payload).ConfigureAwait(false);
             }
         }
+
+        private static bool IsSystemNexusPayload(Payload payload) =>
+            payload.Metadata.TryGetValue(SystemPayloadMetadataKey, out var value) &&
+            value == SystemPayloadMetadataValue;
+
+        private static bool IsSystemNexusEndpoint(string? endpoint) => endpoint == TemporalSystemEndpoint;
     }
 }
