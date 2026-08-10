@@ -31,7 +31,7 @@ namespace Temporalio.Worker
             out Payload payload)
         {
             payload = null!;
-            if (!IsSystemNexusEndpoint(endpoint))
+            if (!IsSystemEndpoint(endpoint))
             {
                 return false;
             }
@@ -69,10 +69,10 @@ namespace Temporalio.Worker
             }
         }
 
-        private static bool IsSystemNexusPayload(Payload payload) =>
+        private static bool IsSystemPayload(Payload payload) =>
             payload.Metadata.TryGetValue(SystemPayloadMetadataKey, out var value) &&
-            value == SystemPayloadMetadataValue;
+            value.Equals(SystemPayloadMetadataValue);
 
-        private static bool IsSystemNexusEndpoint(string? endpoint) => endpoint == TemporalSystemEndpoint;
+        private static bool IsSystemEndpoint(string? endpoint) => endpoint == TemporalSystemEndpoint;
     }
 }
