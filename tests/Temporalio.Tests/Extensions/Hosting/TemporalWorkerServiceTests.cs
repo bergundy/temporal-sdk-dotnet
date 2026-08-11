@@ -66,6 +66,7 @@ public class TemporalWorkerServiceTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.RequiresLocalServer)]
     public async Task TemporalWorkerService_ExecuteAsync_SimpleWorker()
     {
         using var loggerFactory = new TestUtils.LogCaptureFactory(NullLoggerFactory.Instance);
