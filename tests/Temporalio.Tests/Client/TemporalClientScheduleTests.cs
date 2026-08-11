@@ -360,6 +360,7 @@ public class TemporalClientScheduleTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
     public async Task CreateScheduleAsync_Backfill_CreatesProperActions()
     {
         await TestUtils.AssertNoSchedulesAsync(Client);

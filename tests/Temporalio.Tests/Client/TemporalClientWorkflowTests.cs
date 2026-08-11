@@ -243,6 +243,7 @@ public class TemporalClientWorkflowTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
     public async Task ListWorkflowsAsync_RunWithHistoryFetch_IsAccurate()
     {
         // Run 5 workflows. Use the same workflow ID over and over to make sure we don't clash with
@@ -330,6 +331,7 @@ public class TemporalClientWorkflowTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
     public async Task ListWorkflowsAsync_ManualPaging_IsAccurate()
     {
         var workflowId = $"workflow-{Guid.NewGuid()}";

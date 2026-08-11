@@ -11,6 +11,7 @@ namespace Temporalio.Tests.Common.EnvConfig
     /// Environment configuration tests following Python/TypeScript patterns for cross-SDK consistency.
     /// Comprehensive test suite covering all aspects of environment configuration.
     /// </summary>
+    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
     public class ClientConfigTests : TestBase
     {
         // Test fixtures matching Python/TypeScript patterns

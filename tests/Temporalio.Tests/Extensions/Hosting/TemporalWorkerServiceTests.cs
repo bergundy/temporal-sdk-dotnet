@@ -166,6 +166,7 @@ public class TemporalWorkerServiceTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.RequiresLocalServer)]
     public async Task TemporalWorkerService_ExecuteAsync_MultipleWorkers()
     {
         var taskQueue1 = $"tq-{Guid.NewGuid()}";
