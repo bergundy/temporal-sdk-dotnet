@@ -88,6 +88,7 @@ public class ActivityScopeTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.RequiresLocalServer)]
     public async Task ActivityScope_CustomInstance_IsAccessible()
     {
         // Create the host
