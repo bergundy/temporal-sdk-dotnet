@@ -756,6 +756,7 @@ public class TracingInterceptorTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.CloudUnavailable)]
     public async Task TracingInterceptor_Nexus_HasTracing()
     {
         // Create Nexus endpoint
@@ -813,6 +814,7 @@ public class TracingInterceptorTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.CloudUnavailable)]
     public async Task TracingInterceptor_StandaloneActivity_HasProperSpans()
     {
         var activityId = $"act-{Guid.NewGuid()}";

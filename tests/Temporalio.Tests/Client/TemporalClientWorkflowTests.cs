@@ -201,6 +201,7 @@ public class TemporalClientWorkflowTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
     public async Task StartWorkflowAsync_SearchAttributesAndMemo_AreSetProperly()
     {
         await EnsureSearchAttributesPresentAsync();

@@ -236,6 +236,7 @@ public class TemporalWorkerServiceTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    [CloudTestQuarantine(CloudTestQuarantineReason.RequiresLocalServer)]
     public async Task TemporalWorkerService_WorkerClientReplacement_UsesNewClient()
     {
         // We are going to start a second ephemeral server and then replace the client. So we will

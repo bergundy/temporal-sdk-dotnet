@@ -283,6 +283,7 @@ public class WorkerTuningTests : WorkflowEnvironmentTestBase
     }
 
     [Fact(Timeout = 10000)]
+    [CloudTestQuarantine(CloudTestQuarantineReason.CloudUnavailable)]
     public async Task CanRunWith_CustomSlotSupplier_WithNexus()
     {
         var mySlotSupplier = new MySlotSupplier();
