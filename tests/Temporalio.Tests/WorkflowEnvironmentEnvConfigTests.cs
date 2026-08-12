@@ -3,7 +3,7 @@ namespace Temporalio.Tests;
 using Temporalio.Common.EnvConfig;
 using Xunit;
 
-[CloudTestQuarantine(CloudTestQuarantineReason.RequiresLocalServer)]
+[CloudTestExclusion(CloudTestExclusionReason.RequiresLocalServer)]
 public class WorkflowEnvironmentEnvConfigTests
 {
     [Fact]

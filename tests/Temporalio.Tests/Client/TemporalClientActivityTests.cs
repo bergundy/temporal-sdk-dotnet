@@ -10,7 +10,7 @@ using Temporalio.Worker;
 using Xunit;
 using Xunit.Abstractions;
 
-[CloudTestQuarantine(CloudTestQuarantineReason.CloudUnavailable)]
+[CloudTestExclusion(CloudTestExclusionReason.CloudUnavailable)]
 public class TemporalClientActivityTests : WorkflowEnvironmentTestBase
 {
     private static volatile TaskCompletionSource? waitForCancelReached;

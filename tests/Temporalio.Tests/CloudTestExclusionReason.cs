@@ -1,6 +1,6 @@
 namespace Temporalio.Tests;
 
-public enum CloudTestQuarantineReason
+public enum CloudTestExclusionReason
 {
     CloudUnavailable,
     NeedsCloudAdaptation,

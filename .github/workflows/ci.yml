@@ -131,7 +131,7 @@ jobs:
           TEMPORAL_NAMESPACE: ${{ steps.create-cloud-namespace.outputs.namespace }}
         run: |
           dotnet test tests/Temporalio.Tests/Temporalio.Tests.csproj --no-build \
-            --filter "CloudTest!=Quarantined" \
+            --filter "CloudTest!=Excluded" \
             --logger "console;verbosity=detailed" \
             --logger "trx;LogFilePrefix=cloud-mtls-results" \
             --results-directory tests/Temporalio.Tests/CloudTestResults \

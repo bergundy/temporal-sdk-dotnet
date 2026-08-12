@@ -11,7 +11,7 @@ using Xunit.Abstractions;
 
 namespace Temporalio.Tests.Extensions.Hosting;
 
-[CloudTestQuarantine(CloudTestQuarantineReason.CloudUnavailable)]
+[CloudTestExclusion(CloudTestExclusionReason.CloudUnavailable)]
 public class NexusWorkerServiceTests : WorkflowEnvironmentTestBase
 {
     public NexusWorkerServiceTests(ITestOutputHelper output, WorkflowEnvironment env)

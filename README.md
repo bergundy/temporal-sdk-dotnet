@@ -1374,13 +1374,13 @@ Extra args can be added after `--`, e.g. `-- -verbose` would show verbose logs a
 options. If the arguments are anything but `--help`, the current assembly is prepended to the args before sending to the
 xUnit runner.
 
-Tests are eligible to run against Temporal Cloud unless they have a `CloudTestQuarantine` attribute. Run or list the
+Tests are eligible to run against Temporal Cloud unless they have a `CloudTestExclusion` attribute. Run or list the
 Cloud-eligible tests with:
 
-    dotnet test tests/Temporalio.Tests --filter 'CloudTest!=Quarantined'
-    dotnet test tests/Temporalio.Tests --list-tests --filter 'CloudTest!=Quarantined'
+    dotnet test tests/Temporalio.Tests --filter 'CloudTest!=Excluded'
+    dotnet test tests/Temporalio.Tests --list-tests --filter 'CloudTest!=Excluded'
 
-To inventory quarantined tests, filter on `CloudTest=Quarantined`, or filter on `CloudTestQuarantineReason` to inspect a
+To inventory excluded tests, filter on `CloudTest=Excluded`, or filter on `CloudTestExclusionReason` to inspect a
 particular category:
 
 * `RequiresLocalServer` for tests of local server behavior

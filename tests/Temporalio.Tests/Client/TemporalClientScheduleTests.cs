@@ -17,7 +17,7 @@ public class TemporalClientScheduleTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
-    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
+    [CloudTestExclusion(CloudTestExclusionReason.NeedsCloudAdaptation)]
     public async Task CreateScheduleAsync_Basics_Succeeds()
     {
         await TestUtils.AssertNoSchedulesAsync(Client);
@@ -360,7 +360,7 @@ public class TemporalClientScheduleTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
-    [CloudTestQuarantine(CloudTestQuarantineReason.NeedsCloudAdaptation)]
+    [CloudTestExclusion(CloudTestExclusionReason.NeedsCloudAdaptation)]
     public async Task CreateScheduleAsync_Backfill_CreatesProperActions()
     {
         await TestUtils.AssertNoSchedulesAsync(Client);
