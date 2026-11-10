@@ -38,20 +38,21 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
             "b2FkX21ldHJpY3MYBCABKAsyJi5jb3Jlc2RrLmNvbW1vbi5FeHRlcm5hbFN0",
             "b3JhZ2VNZXRyaWNzEkYKFnBheWxvYWRfdXBsb2FkX21ldHJpY3MYBSABKAsy",
             "Ji5jb3Jlc2RrLmNvbW1vbi5FeHRlcm5hbFN0b3JhZ2VNZXRyaWNzQggKBnN0",
-            "YXR1cyKsAQoHU3VjY2VzcxI8Cghjb21tYW5kcxgBIAMoCzIqLmNvcmVzZGsu",
+            "YXR1cyLwAQoHU3VjY2VzcxI8Cghjb21tYW5kcxgBIAMoCzIqLmNvcmVzZGsu",
             "d29ya2Zsb3dfY29tbWFuZHMuV29ya2Zsb3dDb21tYW5kEhsKE3VzZWRfaW50",
             "ZXJuYWxfZmxhZ3MYBiADKA0SRgoTdmVyc2lvbmluZ19iZWhhdmlvchgHIAEo",
-            "DjIpLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5WZXJzaW9uaW5nQmVoYXZpb3Ii",
-            "gQEKB0ZhaWx1cmUSMQoHZmFpbHVyZRgBIAEoCzIgLnRlbXBvcmFsLmFwaS5m",
-            "YWlsdXJlLnYxLkZhaWx1cmUSQwoLZm9yY2VfY2F1c2UYAiABKA4yLi50ZW1w",
-            "b3JhbC5hcGkuZW51bXMudjEuV29ya2Zsb3dUYXNrRmFpbGVkQ2F1c2VCOOoC",
-            "NVRlbXBvcmFsaW86OkludGVybmFsOjpCcmlkZ2U6OkFwaTo6V29ya2Zsb3dD",
-            "b21wbGV0aW9uYgZwcm90bzM="));
+            "DjIpLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5WZXJzaW9uaW5nQmVoYXZpb3IS",
+            "IAoYc3BlY3VsYXRpdmVfYmxvY2tfZXhpdGVkGAggASgIEiAKGHNwZWN1bGF0",
+            "aXZlX2Jsb2NrX2FjdGl2ZRgJIAEoCCKBAQoHRmFpbHVyZRIxCgdmYWlsdXJl",
+            "GAEgASgLMiAudGVtcG9yYWwuYXBpLmZhaWx1cmUudjEuRmFpbHVyZRJDCgtm",
+            "b3JjZV9jYXVzZRgCIAEoDjIuLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5Xb3Jr",
+            "Zmxvd1Rhc2tGYWlsZWRDYXVzZUI46gI1VGVtcG9yYWxpbzo6SW50ZXJuYWw6",
+            "OkJyaWRnZTo6QXBpOjpXb3JrZmxvd0NvbXBsZXRpb25iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Temporalio.Api.Failure.V1.MessageReflection.Descriptor, global::Temporalio.Api.Enums.V1.FailedCauseReflection.Descriptor, global::Temporalio.Api.Enums.V1.WorkflowReflection.Descriptor, global::Temporalio.Bridge.Api.Common.CommonReflection.Descriptor, global::Temporalio.Bridge.Api.WorkflowCommands.WorkflowCommandsReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Bridge.Api.WorkflowCompletion.WorkflowActivationCompletion), global::Temporalio.Bridge.Api.WorkflowCompletion.WorkflowActivationCompletion.Parser, new[]{ "RunId", "Successful", "Failed", "PayloadDownloadMetrics", "PayloadUploadMetrics" }, new[]{ "Status" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Bridge.Api.WorkflowCompletion.Success), global::Temporalio.Bridge.Api.WorkflowCompletion.Success.Parser, new[]{ "Commands", "UsedInternalFlags", "VersioningBehavior" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Bridge.Api.WorkflowCompletion.Success), global::Temporalio.Bridge.Api.WorkflowCompletion.Success.Parser, new[]{ "Commands", "UsedInternalFlags", "VersioningBehavior", "SpeculativeBlockExited", "SpeculativeBlockActive" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Bridge.Api.WorkflowCompletion.Failure), global::Temporalio.Bridge.Api.WorkflowCompletion.Failure.Parser, new[]{ "Failure_", "ForceCause" }, null, null, null, null)
           }));
     }
@@ -527,6 +528,8 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       commands_ = other.commands_.Clone();
       usedInternalFlags_ = other.usedInternalFlags_.Clone();
       versioningBehavior_ = other.versioningBehavior_;
+      speculativeBlockExited_ = other.speculativeBlockExited_;
+      speculativeBlockActive_ = other.speculativeBlockActive_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -579,6 +582,40 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       }
     }
 
+    /// <summary>Field number for the "speculative_block_exited" field.</summary>
+    public const int SpeculativeBlockExitedFieldNumber = 8;
+    private bool speculativeBlockExited_;
+    /// <summary>
+    /// True if a speculative block exited during this activation. Core then ends the current
+    /// speculation window at the end of the activation unless `speculative_block_active` is set and
+    /// no non-speculative work (normal activities, timers, child workflows, Nexus operations) is
+    /// pending. A loop of sequential blocks that exits one block and enters the next in the same
+    /// activation therefore keeps a single window going.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool SpeculativeBlockExited {
+      get { return speculativeBlockExited_; }
+      set {
+        speculativeBlockExited_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "speculative_block_active" field.</summary>
+    public const int SpeculativeBlockActiveFieldNumber = 9;
+    private bool speculativeBlockActive_;
+    /// <summary>
+    /// True if at least one speculative block is still active at the end of this activation.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool SpeculativeBlockActive {
+      get { return speculativeBlockActive_; }
+      set {
+        speculativeBlockActive_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -597,6 +634,8 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       if(!commands_.Equals(other.commands_)) return false;
       if(!usedInternalFlags_.Equals(other.usedInternalFlags_)) return false;
       if (VersioningBehavior != other.VersioningBehavior) return false;
+      if (SpeculativeBlockExited != other.SpeculativeBlockExited) return false;
+      if (SpeculativeBlockActive != other.SpeculativeBlockActive) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -607,6 +646,8 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       hash ^= commands_.GetHashCode();
       hash ^= usedInternalFlags_.GetHashCode();
       if (VersioningBehavior != global::Temporalio.Api.Enums.V1.VersioningBehavior.Unspecified) hash ^= VersioningBehavior.GetHashCode();
+      if (SpeculativeBlockExited != false) hash ^= SpeculativeBlockExited.GetHashCode();
+      if (SpeculativeBlockActive != false) hash ^= SpeculativeBlockActive.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -631,6 +672,14 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
         output.WriteRawTag(56);
         output.WriteEnum((int) VersioningBehavior);
       }
+      if (SpeculativeBlockExited != false) {
+        output.WriteRawTag(64);
+        output.WriteBool(SpeculativeBlockExited);
+      }
+      if (SpeculativeBlockActive != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(SpeculativeBlockActive);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -647,6 +696,14 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
         output.WriteRawTag(56);
         output.WriteEnum((int) VersioningBehavior);
       }
+      if (SpeculativeBlockExited != false) {
+        output.WriteRawTag(64);
+        output.WriteBool(SpeculativeBlockExited);
+      }
+      if (SpeculativeBlockActive != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(SpeculativeBlockActive);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -661,6 +718,12 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       size += usedInternalFlags_.CalculateSize(_repeated_usedInternalFlags_codec);
       if (VersioningBehavior != global::Temporalio.Api.Enums.V1.VersioningBehavior.Unspecified) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) VersioningBehavior);
+      }
+      if (SpeculativeBlockExited != false) {
+        size += 1 + 1;
+      }
+      if (SpeculativeBlockActive != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -678,6 +741,12 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
       usedInternalFlags_.Add(other.usedInternalFlags_);
       if (other.VersioningBehavior != global::Temporalio.Api.Enums.V1.VersioningBehavior.Unspecified) {
         VersioningBehavior = other.VersioningBehavior;
+      }
+      if (other.SpeculativeBlockExited != false) {
+        SpeculativeBlockExited = other.SpeculativeBlockExited;
+      }
+      if (other.SpeculativeBlockActive != false) {
+        SpeculativeBlockActive = other.SpeculativeBlockActive;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -707,6 +776,14 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
             VersioningBehavior = (global::Temporalio.Api.Enums.V1.VersioningBehavior) input.ReadEnum();
             break;
           }
+          case 64: {
+            SpeculativeBlockExited = input.ReadBool();
+            break;
+          }
+          case 72: {
+            SpeculativeBlockActive = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -733,6 +810,14 @@ namespace Temporalio.Bridge.Api.WorkflowCompletion {
           }
           case 56: {
             VersioningBehavior = (global::Temporalio.Api.Enums.V1.VersioningBehavior) input.ReadEnum();
+            break;
+          }
+          case 64: {
+            SpeculativeBlockExited = input.ReadBool();
+            break;
+          }
+          case 72: {
+            SpeculativeBlockActive = input.ReadBool();
             break;
           }
         }

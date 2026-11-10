@@ -25,7 +25,7 @@ namespace Temporalio.Api.Enums.V1 {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "Cih0ZW1wb3JhbC9hcGkvZW51bXMvdjEvY29tbWFuZF90eXBlLnByb3RvEhV0",
-            "ZW1wb3JhbC5hcGkuZW51bXMudjEqnAYKC0NvbW1hbmRUeXBlEhwKGENPTU1B",
+            "ZW1wb3JhbC5hcGkuZW51bXMudjEq8gYKC0NvbW1hbmRUeXBlEhwKGENPTU1B",
             "TkRfVFlQRV9VTlNQRUNJRklFRBAAEicKI0NPTU1BTkRfVFlQRV9TQ0hFRFVM",
             "RV9BQ1RJVklUWV9UQVNLEAESLQopQ09NTUFORF9UWVBFX1JFUVVFU1RfQ0FO",
             "Q0VMX0FDVElWSVRZX1RBU0sQAhIcChhDT01NQU5EX1RZUEVfU1RBUlRfVElN",
@@ -43,10 +43,12 @@ namespace Temporalio.Api.Enums.V1 {
             "U1NBR0UQDhIrCidDT01NQU5EX1RZUEVfTU9ESUZZX1dPUktGTE9XX1BST1BF",
             "UlRJRVMQEBIpCiVDT01NQU5EX1RZUEVfU0NIRURVTEVfTkVYVVNfT1BFUkFU",
             "SU9OEBESLworQ09NTUFORF9UWVBFX1JFUVVFU1RfQ0FOQ0VMX05FWFVTX09Q",
-            "RVJBVElPThASQogBChhpby50ZW1wb3JhbC5hcGkuZW51bXMudjFCEENvbW1h",
-            "bmRUeXBlUHJvdG9QAVohZ28udGVtcG9yYWwuaW8vYXBpL2VudW1zL3YxO2Vu",
-            "dW1zqgIXVGVtcG9yYWxpby5BcGkuRW51bXMuVjHqAhpUZW1wb3JhbGlvOjpB",
-            "cGk6OkVudW1zOjpWMWIGcHJvdG8z"));
+            "RVJBVElPThASEiwKKENPTU1BTkRfVFlQRV9SRVNPTFZFX09QVElNSVNUSUNf",
+            "QUNUSVZJVFkQExImCiJDT01NQU5EX1RZUEVfRklSRV9PUFRJTUlTVElDX1RJ",
+            "TUVSEBRCiAEKGGlvLnRlbXBvcmFsLmFwaS5lbnVtcy52MUIQQ29tbWFuZFR5",
+            "cGVQcm90b1ABWiFnby50ZW1wb3JhbC5pby9hcGkvZW51bXMvdjE7ZW51bXOq",
+            "AhdUZW1wb3JhbGlvLkFwaS5FbnVtcy5WMeoCGlRlbXBvcmFsaW86OkFwaTo6",
+            "RW51bXM6OlYxYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Temporalio.Api.Enums.V1.CommandType), }, null, null));
@@ -77,6 +79,8 @@ namespace Temporalio.Api.Enums.V1 {
     [pbr::OriginalName("COMMAND_TYPE_MODIFY_WORKFLOW_PROPERTIES")] ModifyWorkflowProperties = 16,
     [pbr::OriginalName("COMMAND_TYPE_SCHEDULE_NEXUS_OPERATION")] ScheduleNexusOperation = 17,
     [pbr::OriginalName("COMMAND_TYPE_REQUEST_CANCEL_NEXUS_OPERATION")] RequestCancelNexusOperation = 18,
+    [pbr::OriginalName("COMMAND_TYPE_RESOLVE_OPTIMISTIC_ACTIVITY")] ResolveOptimisticActivity = 19,
+    [pbr::OriginalName("COMMAND_TYPE_FIRE_OPTIMISTIC_TIMER")] FireOptimisticTimer = 20,
   }
 
   #endregion

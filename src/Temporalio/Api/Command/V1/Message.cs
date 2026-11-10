@@ -33,7 +33,7 @@ namespace Temporalio.Api.Command.V1 {
             "c2txdWV1ZS92MS9tZXNzYWdlLnByb3RvGiZ0ZW1wb3JhbC9hcGkvd29ya2Zs",
             "b3cvdjEvbWVzc2FnZS5wcm90bxondGVtcG9yYWwvYXBpL3Nkay92MS91c2Vy",
             "X21ldGFkYXRhLnByb3RvGix0ZW1wb3JhbC9hcGkvc2RrL3YxL2V2ZW50X2dy",
-            "b3VwX21hcmtlci5wcm90byK2BQolU2NoZWR1bGVBY3Rpdml0eVRhc2tDb21t",
+            "b3VwX21hcmtlci5wcm90byL6BQolU2NoZWR1bGVBY3Rpdml0eVRhc2tDb21t",
             "YW5kQXR0cmlidXRlcxITCgthY3Rpdml0eV9pZBgBIAEoCRI7Cg1hY3Rpdml0",
             "eV90eXBlGAIgASgLMiQudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5BY3Rpdml0",
             "eVR5cGUSOAoKdGFza19xdWV1ZRgEIAEoCzIkLnRlbXBvcmFsLmFwaS50YXNr",
@@ -48,160 +48,187 @@ namespace Temporalio.Api.Command.V1 {
             "eV9wb2xpY3kYCyABKAsyIy50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlJldHJ5",
             "UG9saWN5Eh8KF3JlcXVlc3RfZWFnZXJfZXhlY3V0aW9uGAwgASgIEh0KFXVz",
             "ZV93b3JrZmxvd19idWlsZF9pZBgNIAEoCBIyCghwcmlvcml0eRgOIAEoCzIg",
-            "LnRlbXBvcmFsLmFwaS5jb21tb24udjEuUHJpb3JpdHlKBAgDEAQiSAoqUmVx",
-            "dWVzdENhbmNlbEFjdGl2aXR5VGFza0NvbW1hbmRBdHRyaWJ1dGVzEhoKEnNj",
-            "aGVkdWxlZF9ldmVudF9pZBgBIAEoAyJpChtTdGFydFRpbWVyQ29tbWFuZEF0",
-            "dHJpYnV0ZXMSEAoIdGltZXJfaWQYASABKAkSOAoVc3RhcnRfdG9fZmlyZV90",
-            "aW1lb3V0GAIgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uIl4KKkNv",
-            "bXBsZXRlV29ya2Zsb3dFeGVjdXRpb25Db21tYW5kQXR0cmlidXRlcxIwCgZy",
-            "ZXN1bHQYASABKAsyIC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlBheWxvYWRz",
-            "IlsKJkZhaWxXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVzEjEK",
-            "B2ZhaWx1cmUYASABKAsyIC50ZW1wb3JhbC5hcGkuZmFpbHVyZS52MS5GYWls",
-            "dXJlIjAKHENhbmNlbFRpbWVyQ29tbWFuZEF0dHJpYnV0ZXMSEAoIdGltZXJf",
-            "aWQYASABKAkiXQooQ2FuY2VsV29ya2Zsb3dFeGVjdXRpb25Db21tYW5kQXR0",
-            "cmlidXRlcxIxCgdkZXRhaWxzGAEgASgLMiAudGVtcG9yYWwuYXBpLmNvbW1v",
-            "bi52MS5QYXlsb2FkcyK3AQo3UmVxdWVzdENhbmNlbEV4dGVybmFsV29ya2Zs",
-            "b3dFeGVjdXRpb25Db21tYW5kQXR0cmlidXRlcxIVCgluYW1lc3BhY2UYASAB",
-            "KAlCAhgBEhMKC3dvcmtmbG93X2lkGAIgASgJEg4KBnJ1bl9pZBgDIAEoCRIT",
-            "Cgdjb250cm9sGAQgASgJQgIYARIbChNjaGlsZF93b3JrZmxvd19vbmx5GAUg",
-            "ASgIEg4KBnJlYXNvbhgGIAEoCSKvAgowU2lnbmFsRXh0ZXJuYWxXb3JrZmxv",
-            "d0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVzEhUKCW5hbWVzcGFjZRgBIAEo",
-            "CUICGAESPAoJZXhlY3V0aW9uGAIgASgLMikudGVtcG9yYWwuYXBpLmNvbW1v",
-            "bi52MS5Xb3JrZmxvd0V4ZWN1dGlvbhITCgtzaWduYWxfbmFtZRgDIAEoCRIv",
-            "CgVpbnB1dBgEIAEoCzIgLnRlbXBvcmFsLmFwaS5jb21tb24udjEuUGF5bG9h",
-            "ZHMSEwoHY29udHJvbBgFIAEoCUICGAESGwoTY2hpbGRfd29ya2Zsb3dfb25s",
-            "eRgGIAEoCBIuCgZoZWFkZXIYByABKAsyHi50ZW1wb3JhbC5hcGkuY29tbW9u",
-            "LnYxLkhlYWRlciJ2Ci9VcHNlcnRXb3JrZmxvd1NlYXJjaEF0dHJpYnV0ZXND",
-            "b21tYW5kQXR0cmlidXRlcxJDChFzZWFyY2hfYXR0cmlidXRlcxgBIAEoCzIo",
-            "LnRlbXBvcmFsLmFwaS5jb21tb24udjEuU2VhcmNoQXR0cmlidXRlcyJgCilN",
-            "b2RpZnlXb3JrZmxvd1Byb3BlcnRpZXNDb21tYW5kQXR0cmlidXRlcxIzCg11",
-            "cHNlcnRlZF9tZW1vGAEgASgLMhwudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5N",
-            "ZW1vIr8CCh1SZWNvcmRNYXJrZXJDb21tYW5kQXR0cmlidXRlcxITCgttYXJr",
-            "ZXJfbmFtZRgBIAEoCRJUCgdkZXRhaWxzGAIgAygLMkMudGVtcG9yYWwuYXBp",
-            "LmNvbW1hbmQudjEuUmVjb3JkTWFya2VyQ29tbWFuZEF0dHJpYnV0ZXMuRGV0",
-            "YWlsc0VudHJ5Ei4KBmhlYWRlchgDIAEoCzIeLnRlbXBvcmFsLmFwaS5jb21t",
-            "b24udjEuSGVhZGVyEjEKB2ZhaWx1cmUYBCABKAsyIC50ZW1wb3JhbC5hcGku",
-            "ZmFpbHVyZS52MS5GYWlsdXJlGlAKDERldGFpbHNFbnRyeRILCgNrZXkYASAB",
-            "KAkSLwoFdmFsdWUYAiABKAsyIC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlBh",
-            "eWxvYWRzOgI4ASKsBwovQ29udGludWVBc05ld1dvcmtmbG93RXhlY3V0aW9u",
-            "Q29tbWFuZEF0dHJpYnV0ZXMSOwoNd29ya2Zsb3dfdHlwZRgBIAEoCzIkLnRl",
-            "bXBvcmFsLmFwaS5jb21tb24udjEuV29ya2Zsb3dUeXBlEjgKCnRhc2tfcXVl",
-            "dWUYAiABKAsyJC50ZW1wb3JhbC5hcGkudGFza3F1ZXVlLnYxLlRhc2tRdWV1",
-            "ZRIvCgVpbnB1dBgDIAEoCzIgLnRlbXBvcmFsLmFwaS5jb21tb24udjEuUGF5",
-            "bG9hZHMSNwoUd29ya2Zsb3dfcnVuX3RpbWVvdXQYBCABKAsyGS5nb29nbGUu",
-            "cHJvdG9idWYuRHVyYXRpb24SOAoVd29ya2Zsb3dfdGFza190aW1lb3V0GAUg",
-            "ASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uEjkKFmJhY2tvZmZfc3Rh",
-            "cnRfaW50ZXJ2YWwYBiABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24S",
-            "OQoMcmV0cnlfcG9saWN5GAcgASgLMiMudGVtcG9yYWwuYXBpLmNvbW1vbi52",
-            "MS5SZXRyeVBvbGljeRJACglpbml0aWF0b3IYCCABKA4yLS50ZW1wb3JhbC5h",
-            "cGkuZW51bXMudjEuQ29udGludWVBc05ld0luaXRpYXRvchIxCgdmYWlsdXJl",
-            "GAkgASgLMiAudGVtcG9yYWwuYXBpLmZhaWx1cmUudjEuRmFpbHVyZRJAChZs",
-            "YXN0X2NvbXBsZXRpb25fcmVzdWx0GAogASgLMiAudGVtcG9yYWwuYXBpLmNv",
-            "bW1vbi52MS5QYXlsb2FkcxIVCg1jcm9uX3NjaGVkdWxlGAsgASgJEi4KBmhl",
-            "YWRlchgMIAEoCzIeLnRlbXBvcmFsLmFwaS5jb21tb24udjEuSGVhZGVyEioK",
-            "BG1lbW8YDSABKAsyHC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLk1lbW8SQwoR",
-            "c2VhcmNoX2F0dHJpYnV0ZXMYDiABKAsyKC50ZW1wb3JhbC5hcGkuY29tbW9u",
-            "LnYxLlNlYXJjaEF0dHJpYnV0ZXMSHAoQaW5oZXJpdF9idWlsZF9pZBgPIAEo",
-            "CEICGAESWwobaW5pdGlhbF92ZXJzaW9uaW5nX2JlaGF2aW9yGBAgASgOMjYu",
-            "dGVtcG9yYWwuYXBpLmVudW1zLnYxLkNvbnRpbnVlQXNOZXdWZXJzaW9uaW5n",
-            "QmVoYXZpb3Ii7AcKLFN0YXJ0Q2hpbGRXb3JrZmxvd0V4ZWN1dGlvbkNvbW1h",
-            "bmRBdHRyaWJ1dGVzEhUKCW5hbWVzcGFjZRgBIAEoCUICGAESEwoLd29ya2Zs",
-            "b3dfaWQYAiABKAkSOwoNd29ya2Zsb3dfdHlwZRgDIAEoCzIkLnRlbXBvcmFs",
-            "LmFwaS5jb21tb24udjEuV29ya2Zsb3dUeXBlEjgKCnRhc2tfcXVldWUYBCAB",
-            "KAsyJC50ZW1wb3JhbC5hcGkudGFza3F1ZXVlLnYxLlRhc2tRdWV1ZRIvCgVp",
-            "bnB1dBgFIAEoCzIgLnRlbXBvcmFsLmFwaS5jb21tb24udjEuUGF5bG9hZHMS",
-            "PQoad29ya2Zsb3dfZXhlY3V0aW9uX3RpbWVvdXQYBiABKAsyGS5nb29nbGUu",
-            "cHJvdG9idWYuRHVyYXRpb24SNwoUd29ya2Zsb3dfcnVuX3RpbWVvdXQYByAB",
-            "KAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24SOAoVd29ya2Zsb3dfdGFz",
-            "a190aW1lb3V0GAggASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uEkUK",
-            "E3BhcmVudF9jbG9zZV9wb2xpY3kYCSABKA4yKC50ZW1wb3JhbC5hcGkuZW51",
-            "bXMudjEuUGFyZW50Q2xvc2VQb2xpY3kSDwoHY29udHJvbBgKIAEoCRJOChh3",
-            "b3JrZmxvd19pZF9yZXVzZV9wb2xpY3kYCyABKA4yLC50ZW1wb3JhbC5hcGku",
-            "ZW51bXMudjEuV29ya2Zsb3dJZFJldXNlUG9saWN5EjkKDHJldHJ5X3BvbGlj",
-            "eRgMIAEoCzIjLnRlbXBvcmFsLmFwaS5jb21tb24udjEuUmV0cnlQb2xpY3kS",
-            "FQoNY3Jvbl9zY2hlZHVsZRgNIAEoCRIuCgZoZWFkZXIYDiABKAsyHi50ZW1w",
-            "b3JhbC5hcGkuY29tbW9uLnYxLkhlYWRlchIqCgRtZW1vGA8gASgLMhwudGVt",
-            "cG9yYWwuYXBpLmNvbW1vbi52MS5NZW1vEkMKEXNlYXJjaF9hdHRyaWJ1dGVz",
-            "GBAgASgLMigudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5TZWFyY2hBdHRyaWJ1",
-            "dGVzEhwKEGluaGVyaXRfYnVpbGRfaWQYESABKAhCAhgBEjIKCHByaW9yaXR5",
-            "GBIgASgLMiAudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5Qcmlvcml0eRJJChN2",
-            "ZXJzaW9uaW5nX292ZXJyaWRlGBMgASgLMiwudGVtcG9yYWwuYXBpLndvcmtm",
-            "bG93LnYxLlZlcnNpb25pbmdPdmVycmlkZSI2CiBQcm90b2NvbE1lc3NhZ2VD",
-            "b21tYW5kQXR0cmlidXRlcxISCgptZXNzYWdlX2lkGAEgASgJIuMDCidTY2hl",
-            "ZHVsZU5leHVzT3BlcmF0aW9uQ29tbWFuZEF0dHJpYnV0ZXMSEAoIZW5kcG9p",
-            "bnQYASABKAkSDwoHc2VydmljZRgCIAEoCRIRCglvcGVyYXRpb24YAyABKAkS",
-            "LgoFaW5wdXQYBCABKAsyHy50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlBheWxv",
-            "YWQSPAoZc2NoZWR1bGVfdG9fY2xvc2VfdGltZW91dBgFIAEoCzIZLmdvb2ds",
-            "ZS5wcm90b2J1Zi5EdXJhdGlvbhJnCgxuZXh1c19oZWFkZXIYBiADKAsyUS50",
-            "ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5TY2hlZHVsZU5leHVzT3BlcmF0aW9u",
-            "Q29tbWFuZEF0dHJpYnV0ZXMuTmV4dXNIZWFkZXJFbnRyeRI8ChlzY2hlZHVs",
-            "ZV90b19zdGFydF90aW1lb3V0GAcgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1",
-            "cmF0aW9uEjkKFnN0YXJ0X3RvX2Nsb3NlX3RpbWVvdXQYCCABKAsyGS5nb29n",
-            "bGUucHJvdG9idWYuRHVyYXRpb24aMgoQTmV4dXNIZWFkZXJFbnRyeRILCgNr",
-            "ZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIkoKLFJlcXVlc3RDYW5jZWxO",
-            "ZXh1c09wZXJhdGlvbkNvbW1hbmRBdHRyaWJ1dGVzEhoKEnNjaGVkdWxlZF9l",
-            "dmVudF9pZBgBIAEoAyKHEgoHQ29tbWFuZBI4Cgxjb21tYW5kX3R5cGUYASAB",
-            "KA4yIi50ZW1wb3JhbC5hcGkuZW51bXMudjEuQ29tbWFuZFR5cGUSOQoNdXNl",
-            "cl9tZXRhZGF0YRitAiABKAsyIS50ZW1wb3JhbC5hcGkuc2RrLnYxLlVzZXJN",
-            "ZXRhZGF0YRJDChNldmVudF9ncm91cF9tYXJrZXJzGK4CIAMoCzIlLnRlbXBv",
-            "cmFsLmFwaS5zZGsudjEuRXZlbnRHcm91cE1hcmtlchJzCilzY2hlZHVsZV9h",
-            "Y3Rpdml0eV90YXNrX2NvbW1hbmRfYXR0cmlidXRlcxgCIAEoCzI+LnRlbXBv",
-            "cmFsLmFwaS5jb21tYW5kLnYxLlNjaGVkdWxlQWN0aXZpdHlUYXNrQ29tbWFu",
-            "ZEF0dHJpYnV0ZXNIABJeCh5zdGFydF90aW1lcl9jb21tYW5kX2F0dHJpYnV0",
-            "ZXMYAyABKAsyNC50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5TdGFydFRpbWVy",
-            "Q29tbWFuZEF0dHJpYnV0ZXNIABJ9Ci5jb21wbGV0ZV93b3JrZmxvd19leGVj",
-            "dXRpb25fY29tbWFuZF9hdHRyaWJ1dGVzGAQgASgLMkMudGVtcG9yYWwuYXBp",
-            "LmNvbW1hbmQudjEuQ29tcGxldGVXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRB",
-            "dHRyaWJ1dGVzSAASdQoqZmFpbF93b3JrZmxvd19leGVjdXRpb25fY29tbWFu",
-            "ZF9hdHRyaWJ1dGVzGAUgASgLMj8udGVtcG9yYWwuYXBpLmNvbW1hbmQudjEu",
-            "RmFpbFdvcmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJpYnV0ZXNIABJ+Ci9y",
-            "ZXF1ZXN0X2NhbmNlbF9hY3Rpdml0eV90YXNrX2NvbW1hbmRfYXR0cmlidXRl",
-            "cxgGIAEoCzJDLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLlJlcXVlc3RDYW5j",
-            "ZWxBY3Rpdml0eVRhc2tDb21tYW5kQXR0cmlidXRlc0gAEmAKH2NhbmNlbF90",
-            "aW1lcl9jb21tYW5kX2F0dHJpYnV0ZXMYByABKAsyNS50ZW1wb3JhbC5hcGku",
-            "Y29tbWFuZC52MS5DYW5jZWxUaW1lckNvbW1hbmRBdHRyaWJ1dGVzSAASeQos",
-            "Y2FuY2VsX3dvcmtmbG93X2V4ZWN1dGlvbl9jb21tYW5kX2F0dHJpYnV0ZXMY",
-            "CCABKAsyQS50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5DYW5jZWxXb3JrZmxv",
-            "d0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVzSAASmQEKPXJlcXVlc3RfY2Fu",
-            "Y2VsX2V4dGVybmFsX3dvcmtmbG93X2V4ZWN1dGlvbl9jb21tYW5kX2F0dHJp",
-            "YnV0ZXMYCSABKAsyUC50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5SZXF1ZXN0",
-            "Q2FuY2VsRXh0ZXJuYWxXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1",
-            "dGVzSAASYgogcmVjb3JkX21hcmtlcl9jb21tYW5kX2F0dHJpYnV0ZXMYCiAB",
-            "KAsyNi50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5SZWNvcmRNYXJrZXJDb21t",
-            "YW5kQXR0cmlidXRlc0gAEokBCjVjb250aW51ZV9hc19uZXdfd29ya2Zsb3df",
-            "ZXhlY3V0aW9uX2NvbW1hbmRfYXR0cmlidXRlcxgLIAEoCzJILnRlbXBvcmFs",
-            "LmFwaS5jb21tYW5kLnYxLkNvbnRpbnVlQXNOZXdXb3JrZmxvd0V4ZWN1dGlv",
-            "bkNvbW1hbmRBdHRyaWJ1dGVzSAASggEKMXN0YXJ0X2NoaWxkX3dvcmtmbG93",
-            "X2V4ZWN1dGlvbl9jb21tYW5kX2F0dHJpYnV0ZXMYDCABKAsyRS50ZW1wb3Jh",
-            "bC5hcGkuY29tbWFuZC52MS5TdGFydENoaWxkV29ya2Zsb3dFeGVjdXRpb25D",
-            "b21tYW5kQXR0cmlidXRlc0gAEooBCjVzaWduYWxfZXh0ZXJuYWxfd29ya2Zs",
-            "b3dfZXhlY3V0aW9uX2NvbW1hbmRfYXR0cmlidXRlcxgNIAEoCzJJLnRlbXBv",
-            "cmFsLmFwaS5jb21tYW5kLnYxLlNpZ25hbEV4dGVybmFsV29ya2Zsb3dFeGVj",
-            "dXRpb25Db21tYW5kQXR0cmlidXRlc0gAEogBCjR1cHNlcnRfd29ya2Zsb3df",
-            "c2VhcmNoX2F0dHJpYnV0ZXNfY29tbWFuZF9hdHRyaWJ1dGVzGA4gASgLMkgu",
-            "dGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuVXBzZXJ0V29ya2Zsb3dTZWFyY2hB",
-            "dHRyaWJ1dGVzQ29tbWFuZEF0dHJpYnV0ZXNIABJoCiNwcm90b2NvbF9tZXNz",
-            "YWdlX2NvbW1hbmRfYXR0cmlidXRlcxgPIAEoCzI5LnRlbXBvcmFsLmFwaS5j",
-            "b21tYW5kLnYxLlByb3RvY29sTWVzc2FnZUNvbW1hbmRBdHRyaWJ1dGVzSAAS",
-            "ewotbW9kaWZ5X3dvcmtmbG93X3Byb3BlcnRpZXNfY29tbWFuZF9hdHRyaWJ1",
-            "dGVzGBEgASgLMkIudGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuTW9kaWZ5V29y",
-            "a2Zsb3dQcm9wZXJ0aWVzQ29tbWFuZEF0dHJpYnV0ZXNIABJ3CitzY2hlZHVs",
-            "ZV9uZXh1c19vcGVyYXRpb25fY29tbWFuZF9hdHRyaWJ1dGVzGBIgASgLMkAu",
-            "dGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuU2NoZWR1bGVOZXh1c09wZXJhdGlv",
-            "bkNvbW1hbmRBdHRyaWJ1dGVzSAASggEKMXJlcXVlc3RfY2FuY2VsX25leHVz",
-            "X29wZXJhdGlvbl9jb21tYW5kX2F0dHJpYnV0ZXMYEyABKAsyRS50ZW1wb3Jh",
-            "bC5hcGkuY29tbWFuZC52MS5SZXF1ZXN0Q2FuY2VsTmV4dXNPcGVyYXRpb25D",
-            "b21tYW5kQXR0cmlidXRlc0gAQgwKCmF0dHJpYnV0ZXNCjgEKGmlvLnRlbXBv",
-            "cmFsLmFwaS5jb21tYW5kLnYxQgxNZXNzYWdlUHJvdG9QAVolZ28udGVtcG9y",
-            "YWwuaW8vYXBpL2NvbW1hbmQvdjE7Y29tbWFuZKoCGVRlbXBvcmFsaW8uQXBp",
-            "LkNvbW1hbmQuVjHqAhxUZW1wb3JhbGlvOjpBcGk6OkNvbW1hbmQ6OlYxYgZw",
-            "cm90bzM="));
+            "LnRlbXBvcmFsLmFwaS5jb21tb24udjEuUHJpb3JpdHkSQgoQb3B0aW1pc3Rp",
+            "Y19zdGFydBgPIAEoCzIoLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLk9wdGlt",
+            "aXN0aWNTdGFydEoECAMQBCJ/Cg9PcHRpbWlzdGljU3RhcnQSLwoMc3RhcnRf",
+            "b2Zmc2V0GAEgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uEjsKEWhl",
+            "YXJ0YmVhdF9kZXRhaWxzGAIgASgLMiAudGVtcG9yYWwuYXBpLmNvbW1vbi52",
+            "MS5QYXlsb2FkcyJICipSZXF1ZXN0Q2FuY2VsQWN0aXZpdHlUYXNrQ29tbWFu",
+            "ZEF0dHJpYnV0ZXMSGgoSc2NoZWR1bGVkX2V2ZW50X2lkGAEgASgDIq0BChtT",
+            "dGFydFRpbWVyQ29tbWFuZEF0dHJpYnV0ZXMSEAoIdGltZXJfaWQYASABKAkS",
+            "OAoVc3RhcnRfdG9fZmlyZV90aW1lb3V0GAIgASgLMhkuZ29vZ2xlLnByb3Rv",
+            "YnVmLkR1cmF0aW9uEkIKEG9wdGltaXN0aWNfc3RhcnQYAyABKAsyKC50ZW1w",
+            "b3JhbC5hcGkuY29tbWFuZC52MS5PcHRpbWlzdGljU3RhcnQiygMKKlJlc29s",
+            "dmVPcHRpbWlzdGljQWN0aXZpdHlDb21tYW5kQXR0cmlidXRlcxIaChJzY2hl",
+            "ZHVsZWRfZXZlbnRfaWQYASABKAMSYgoJY29tcGxldGVkGAIgASgLMk0udGVt",
+            "cG9yYWwuYXBpLmNvbW1hbmQudjEuUmVzb2x2ZU9wdGltaXN0aWNBY3Rpdml0",
+            "eUNvbW1hbmRBdHRyaWJ1dGVzLkNvbXBsZXRlZEgAEmAKCGNhbmNlbGVkGAMg",
+            "ASgLMkwudGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuUmVzb2x2ZU9wdGltaXN0",
+            "aWNBY3Rpdml0eUNvbW1hbmRBdHRyaWJ1dGVzLkNhbmNlbGVkSAASMQoOcmVz",
+            "b2x2ZV9vZmZzZXQYBCABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24a",
+            "PQoJQ29tcGxldGVkEjAKBnJlc3VsdBgBIAEoCzIgLnRlbXBvcmFsLmFwaS5j",
+            "b21tb24udjEuUGF5bG9hZHMaPQoIQ2FuY2VsZWQSMQoHZGV0YWlscxgBIAEo",
+            "CzIgLnRlbXBvcmFsLmFwaS5jb21tb24udjEuUGF5bG9hZHNCCQoHb3V0Y29t",
+            "ZSJoCiRGaXJlT3B0aW1pc3RpY1RpbWVyQ29tbWFuZEF0dHJpYnV0ZXMSEAoI",
+            "dGltZXJfaWQYASABKAkSLgoLZmlyZV9vZmZzZXQYAiABKAsyGS5nb29nbGUu",
+            "cHJvdG9idWYuRHVyYXRpb24iXgoqQ29tcGxldGVXb3JrZmxvd0V4ZWN1dGlv",
+            "bkNvbW1hbmRBdHRyaWJ1dGVzEjAKBnJlc3VsdBgBIAEoCzIgLnRlbXBvcmFs",
+            "LmFwaS5jb21tb24udjEuUGF5bG9hZHMiWwomRmFpbFdvcmtmbG93RXhlY3V0",
+            "aW9uQ29tbWFuZEF0dHJpYnV0ZXMSMQoHZmFpbHVyZRgBIAEoCzIgLnRlbXBv",
+            "cmFsLmFwaS5mYWlsdXJlLnYxLkZhaWx1cmUiMAocQ2FuY2VsVGltZXJDb21t",
+            "YW5kQXR0cmlidXRlcxIQCgh0aW1lcl9pZBgBIAEoCSJdCihDYW5jZWxXb3Jr",
+            "Zmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVzEjEKB2RldGFpbHMYASAB",
+            "KAsyIC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlBheWxvYWRzIrcBCjdSZXF1",
+            "ZXN0Q2FuY2VsRXh0ZXJuYWxXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRy",
+            "aWJ1dGVzEhUKCW5hbWVzcGFjZRgBIAEoCUICGAESEwoLd29ya2Zsb3dfaWQY",
+            "AiABKAkSDgoGcnVuX2lkGAMgASgJEhMKB2NvbnRyb2wYBCABKAlCAhgBEhsK",
+            "E2NoaWxkX3dvcmtmbG93X29ubHkYBSABKAgSDgoGcmVhc29uGAYgASgJIq8C",
+            "CjBTaWduYWxFeHRlcm5hbFdvcmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJp",
+            "YnV0ZXMSFQoJbmFtZXNwYWNlGAEgASgJQgIYARI8CglleGVjdXRpb24YAiAB",
+            "KAsyKS50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLldvcmtmbG93RXhlY3V0aW9u",
+            "EhMKC3NpZ25hbF9uYW1lGAMgASgJEi8KBWlucHV0GAQgASgLMiAudGVtcG9y",
+            "YWwuYXBpLmNvbW1vbi52MS5QYXlsb2FkcxITCgdjb250cm9sGAUgASgJQgIY",
+            "ARIbChNjaGlsZF93b3JrZmxvd19vbmx5GAYgASgIEi4KBmhlYWRlchgHIAEo",
+            "CzIeLnRlbXBvcmFsLmFwaS5jb21tb24udjEuSGVhZGVyInYKL1Vwc2VydFdv",
+            "cmtmbG93U2VhcmNoQXR0cmlidXRlc0NvbW1hbmRBdHRyaWJ1dGVzEkMKEXNl",
+            "YXJjaF9hdHRyaWJ1dGVzGAEgASgLMigudGVtcG9yYWwuYXBpLmNvbW1vbi52",
+            "MS5TZWFyY2hBdHRyaWJ1dGVzImAKKU1vZGlmeVdvcmtmbG93UHJvcGVydGll",
+            "c0NvbW1hbmRBdHRyaWJ1dGVzEjMKDXVwc2VydGVkX21lbW8YASABKAsyHC50",
+            "ZW1wb3JhbC5hcGkuY29tbW9uLnYxLk1lbW8ivwIKHVJlY29yZE1hcmtlckNv",
+            "bW1hbmRBdHRyaWJ1dGVzEhMKC21hcmtlcl9uYW1lGAEgASgJElQKB2RldGFp",
+            "bHMYAiADKAsyQy50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5SZWNvcmRNYXJr",
+            "ZXJDb21tYW5kQXR0cmlidXRlcy5EZXRhaWxzRW50cnkSLgoGaGVhZGVyGAMg",
+            "ASgLMh4udGVtcG9yYWwuYXBpLmNvbW1vbi52MS5IZWFkZXISMQoHZmFpbHVy",
+            "ZRgEIAEoCzIgLnRlbXBvcmFsLmFwaS5mYWlsdXJlLnYxLkZhaWx1cmUaUAoM",
+            "RGV0YWlsc0VudHJ5EgsKA2tleRgBIAEoCRIvCgV2YWx1ZRgCIAEoCzIgLnRl",
+            "bXBvcmFsLmFwaS5jb21tb24udjEuUGF5bG9hZHM6AjgBIqwHCi9Db250aW51",
+            "ZUFzTmV3V29ya2Zsb3dFeGVjdXRpb25Db21tYW5kQXR0cmlidXRlcxI7Cg13",
+            "b3JrZmxvd190eXBlGAEgASgLMiQudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5X",
+            "b3JrZmxvd1R5cGUSOAoKdGFza19xdWV1ZRgCIAEoCzIkLnRlbXBvcmFsLmFw",
+            "aS50YXNrcXVldWUudjEuVGFza1F1ZXVlEi8KBWlucHV0GAMgASgLMiAudGVt",
+            "cG9yYWwuYXBpLmNvbW1vbi52MS5QYXlsb2FkcxI3ChR3b3JrZmxvd19ydW5f",
+            "dGltZW91dBgEIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhI4ChV3",
+            "b3JrZmxvd190YXNrX3RpbWVvdXQYBSABKAsyGS5nb29nbGUucHJvdG9idWYu",
+            "RHVyYXRpb24SOQoWYmFja29mZl9zdGFydF9pbnRlcnZhbBgGIAEoCzIZLmdv",
+            "b2dsZS5wcm90b2J1Zi5EdXJhdGlvbhI5CgxyZXRyeV9wb2xpY3kYByABKAsy",
+            "Iy50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlJldHJ5UG9saWN5EkAKCWluaXRp",
+            "YXRvchgIIAEoDjItLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5Db250aW51ZUFz",
+            "TmV3SW5pdGlhdG9yEjEKB2ZhaWx1cmUYCSABKAsyIC50ZW1wb3JhbC5hcGku",
+            "ZmFpbHVyZS52MS5GYWlsdXJlEkAKFmxhc3RfY29tcGxldGlvbl9yZXN1bHQY",
+            "CiABKAsyIC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLlBheWxvYWRzEhUKDWNy",
+            "b25fc2NoZWR1bGUYCyABKAkSLgoGaGVhZGVyGAwgASgLMh4udGVtcG9yYWwu",
+            "YXBpLmNvbW1vbi52MS5IZWFkZXISKgoEbWVtbxgNIAEoCzIcLnRlbXBvcmFs",
+            "LmFwaS5jb21tb24udjEuTWVtbxJDChFzZWFyY2hfYXR0cmlidXRlcxgOIAEo",
+            "CzIoLnRlbXBvcmFsLmFwaS5jb21tb24udjEuU2VhcmNoQXR0cmlidXRlcxIc",
+            "ChBpbmhlcml0X2J1aWxkX2lkGA8gASgIQgIYARJbChtpbml0aWFsX3ZlcnNp",
+            "b25pbmdfYmVoYXZpb3IYECABKA4yNi50ZW1wb3JhbC5hcGkuZW51bXMudjEu",
+            "Q29udGludWVBc05ld1ZlcnNpb25pbmdCZWhhdmlvciLsBwosU3RhcnRDaGls",
+            "ZFdvcmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJpYnV0ZXMSFQoJbmFtZXNw",
+            "YWNlGAEgASgJQgIYARITCgt3b3JrZmxvd19pZBgCIAEoCRI7Cg13b3JrZmxv",
+            "d190eXBlGAMgASgLMiQudGVtcG9yYWwuYXBpLmNvbW1vbi52MS5Xb3JrZmxv",
+            "d1R5cGUSOAoKdGFza19xdWV1ZRgEIAEoCzIkLnRlbXBvcmFsLmFwaS50YXNr",
+            "cXVldWUudjEuVGFza1F1ZXVlEi8KBWlucHV0GAUgASgLMiAudGVtcG9yYWwu",
+            "YXBpLmNvbW1vbi52MS5QYXlsb2FkcxI9Chp3b3JrZmxvd19leGVjdXRpb25f",
+            "dGltZW91dBgGIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhI3ChR3",
+            "b3JrZmxvd19ydW5fdGltZW91dBgHIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5E",
+            "dXJhdGlvbhI4ChV3b3JrZmxvd190YXNrX3RpbWVvdXQYCCABKAsyGS5nb29n",
+            "bGUucHJvdG9idWYuRHVyYXRpb24SRQoTcGFyZW50X2Nsb3NlX3BvbGljeRgJ",
+            "IAEoDjIoLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5QYXJlbnRDbG9zZVBvbGlj",
+            "eRIPCgdjb250cm9sGAogASgJEk4KGHdvcmtmbG93X2lkX3JldXNlX3BvbGlj",
+            "eRgLIAEoDjIsLnRlbXBvcmFsLmFwaS5lbnVtcy52MS5Xb3JrZmxvd0lkUmV1",
+            "c2VQb2xpY3kSOQoMcmV0cnlfcG9saWN5GAwgASgLMiMudGVtcG9yYWwuYXBp",
+            "LmNvbW1vbi52MS5SZXRyeVBvbGljeRIVCg1jcm9uX3NjaGVkdWxlGA0gASgJ",
+            "Ei4KBmhlYWRlchgOIAEoCzIeLnRlbXBvcmFsLmFwaS5jb21tb24udjEuSGVh",
+            "ZGVyEioKBG1lbW8YDyABKAsyHC50ZW1wb3JhbC5hcGkuY29tbW9uLnYxLk1l",
+            "bW8SQwoRc2VhcmNoX2F0dHJpYnV0ZXMYECABKAsyKC50ZW1wb3JhbC5hcGku",
+            "Y29tbW9uLnYxLlNlYXJjaEF0dHJpYnV0ZXMSHAoQaW5oZXJpdF9idWlsZF9p",
+            "ZBgRIAEoCEICGAESMgoIcHJpb3JpdHkYEiABKAsyIC50ZW1wb3JhbC5hcGku",
+            "Y29tbW9uLnYxLlByaW9yaXR5EkkKE3ZlcnNpb25pbmdfb3ZlcnJpZGUYEyAB",
+            "KAsyLC50ZW1wb3JhbC5hcGkud29ya2Zsb3cudjEuVmVyc2lvbmluZ092ZXJy",
+            "aWRlIjYKIFByb3RvY29sTWVzc2FnZUNvbW1hbmRBdHRyaWJ1dGVzEhIKCm1l",
+            "c3NhZ2VfaWQYASABKAki4wMKJ1NjaGVkdWxlTmV4dXNPcGVyYXRpb25Db21t",
+            "YW5kQXR0cmlidXRlcxIQCghlbmRwb2ludBgBIAEoCRIPCgdzZXJ2aWNlGAIg",
+            "ASgJEhEKCW9wZXJhdGlvbhgDIAEoCRIuCgVpbnB1dBgEIAEoCzIfLnRlbXBv",
+            "cmFsLmFwaS5jb21tb24udjEuUGF5bG9hZBI8ChlzY2hlZHVsZV90b19jbG9z",
+            "ZV90aW1lb3V0GAUgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uEmcK",
+            "DG5leHVzX2hlYWRlchgGIAMoCzJRLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYx",
+            "LlNjaGVkdWxlTmV4dXNPcGVyYXRpb25Db21tYW5kQXR0cmlidXRlcy5OZXh1",
+            "c0hlYWRlckVudHJ5EjwKGXNjaGVkdWxlX3RvX3N0YXJ0X3RpbWVvdXQYByAB",
+            "KAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb24SOQoWc3RhcnRfdG9fY2xv",
+            "c2VfdGltZW91dBgIIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhoy",
+            "ChBOZXh1c0hlYWRlckVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEo",
+            "CToCOAEiSgosUmVxdWVzdENhbmNlbE5leHVzT3BlcmF0aW9uQ29tbWFuZEF0",
+            "dHJpYnV0ZXMSGgoSc2NoZWR1bGVkX2V2ZW50X2lkGAEgASgDIvkTCgdDb21t",
+            "YW5kEjgKDGNvbW1hbmRfdHlwZRgBIAEoDjIiLnRlbXBvcmFsLmFwaS5lbnVt",
+            "cy52MS5Db21tYW5kVHlwZRI5Cg11c2VyX21ldGFkYXRhGK0CIAEoCzIhLnRl",
+            "bXBvcmFsLmFwaS5zZGsudjEuVXNlck1ldGFkYXRhEkMKE2V2ZW50X2dyb3Vw",
+            "X21hcmtlcnMYrgIgAygLMiUudGVtcG9yYWwuYXBpLnNkay52MS5FdmVudEdy",
+            "b3VwTWFya2VyEnMKKXNjaGVkdWxlX2FjdGl2aXR5X3Rhc2tfY29tbWFuZF9h",
+            "dHRyaWJ1dGVzGAIgASgLMj4udGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuU2No",
+            "ZWR1bGVBY3Rpdml0eVRhc2tDb21tYW5kQXR0cmlidXRlc0gAEl4KHnN0YXJ0",
+            "X3RpbWVyX2NvbW1hbmRfYXR0cmlidXRlcxgDIAEoCzI0LnRlbXBvcmFsLmFw",
+            "aS5jb21tYW5kLnYxLlN0YXJ0VGltZXJDb21tYW5kQXR0cmlidXRlc0gAEn0K",
+            "LmNvbXBsZXRlX3dvcmtmbG93X2V4ZWN1dGlvbl9jb21tYW5kX2F0dHJpYnV0",
+            "ZXMYBCABKAsyQy50ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5Db21wbGV0ZVdv",
+            "cmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJpYnV0ZXNIABJ1CipmYWlsX3dv",
+            "cmtmbG93X2V4ZWN1dGlvbl9jb21tYW5kX2F0dHJpYnV0ZXMYBSABKAsyPy50",
+            "ZW1wb3JhbC5hcGkuY29tbWFuZC52MS5GYWlsV29ya2Zsb3dFeGVjdXRpb25D",
+            "b21tYW5kQXR0cmlidXRlc0gAEn4KL3JlcXVlc3RfY2FuY2VsX2FjdGl2aXR5",
+            "X3Rhc2tfY29tbWFuZF9hdHRyaWJ1dGVzGAYgASgLMkMudGVtcG9yYWwuYXBp",
+            "LmNvbW1hbmQudjEuUmVxdWVzdENhbmNlbEFjdGl2aXR5VGFza0NvbW1hbmRB",
+            "dHRyaWJ1dGVzSAASYAofY2FuY2VsX3RpbWVyX2NvbW1hbmRfYXR0cmlidXRl",
+            "cxgHIAEoCzI1LnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLkNhbmNlbFRpbWVy",
+            "Q29tbWFuZEF0dHJpYnV0ZXNIABJ5CixjYW5jZWxfd29ya2Zsb3dfZXhlY3V0",
+            "aW9uX2NvbW1hbmRfYXR0cmlidXRlcxgIIAEoCzJBLnRlbXBvcmFsLmFwaS5j",
+            "b21tYW5kLnYxLkNhbmNlbFdvcmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJp",
+            "YnV0ZXNIABKZAQo9cmVxdWVzdF9jYW5jZWxfZXh0ZXJuYWxfd29ya2Zsb3df",
+            "ZXhlY3V0aW9uX2NvbW1hbmRfYXR0cmlidXRlcxgJIAEoCzJQLnRlbXBvcmFs",
+            "LmFwaS5jb21tYW5kLnYxLlJlcXVlc3RDYW5jZWxFeHRlcm5hbFdvcmtmbG93",
+            "RXhlY3V0aW9uQ29tbWFuZEF0dHJpYnV0ZXNIABJiCiByZWNvcmRfbWFya2Vy",
+            "X2NvbW1hbmRfYXR0cmlidXRlcxgKIAEoCzI2LnRlbXBvcmFsLmFwaS5jb21t",
+            "YW5kLnYxLlJlY29yZE1hcmtlckNvbW1hbmRBdHRyaWJ1dGVzSAASiQEKNWNv",
+            "bnRpbnVlX2FzX25ld193b3JrZmxvd19leGVjdXRpb25fY29tbWFuZF9hdHRy",
+            "aWJ1dGVzGAsgASgLMkgudGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuQ29udGlu",
+            "dWVBc05ld1dvcmtmbG93RXhlY3V0aW9uQ29tbWFuZEF0dHJpYnV0ZXNIABKC",
+            "AQoxc3RhcnRfY2hpbGRfd29ya2Zsb3dfZXhlY3V0aW9uX2NvbW1hbmRfYXR0",
+            "cmlidXRlcxgMIAEoCzJFLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLlN0YXJ0",
+            "Q2hpbGRXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVzSAASigEK",
+            "NXNpZ25hbF9leHRlcm5hbF93b3JrZmxvd19leGVjdXRpb25fY29tbWFuZF9h",
+            "dHRyaWJ1dGVzGA0gASgLMkkudGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuU2ln",
+            "bmFsRXh0ZXJuYWxXb3JrZmxvd0V4ZWN1dGlvbkNvbW1hbmRBdHRyaWJ1dGVz",
+            "SAASiAEKNHVwc2VydF93b3JrZmxvd19zZWFyY2hfYXR0cmlidXRlc19jb21t",
+            "YW5kX2F0dHJpYnV0ZXMYDiABKAsySC50ZW1wb3JhbC5hcGkuY29tbWFuZC52",
+            "MS5VcHNlcnRXb3JrZmxvd1NlYXJjaEF0dHJpYnV0ZXNDb21tYW5kQXR0cmli",
+            "dXRlc0gAEmgKI3Byb3RvY29sX21lc3NhZ2VfY29tbWFuZF9hdHRyaWJ1dGVz",
+            "GA8gASgLMjkudGVtcG9yYWwuYXBpLmNvbW1hbmQudjEuUHJvdG9jb2xNZXNz",
+            "YWdlQ29tbWFuZEF0dHJpYnV0ZXNIABJ7Ci1tb2RpZnlfd29ya2Zsb3dfcHJv",
+            "cGVydGllc19jb21tYW5kX2F0dHJpYnV0ZXMYESABKAsyQi50ZW1wb3JhbC5h",
+            "cGkuY29tbWFuZC52MS5Nb2RpZnlXb3JrZmxvd1Byb3BlcnRpZXNDb21tYW5k",
+            "QXR0cmlidXRlc0gAEncKK3NjaGVkdWxlX25leHVzX29wZXJhdGlvbl9jb21t",
+            "YW5kX2F0dHJpYnV0ZXMYEiABKAsyQC50ZW1wb3JhbC5hcGkuY29tbWFuZC52",
+            "MS5TY2hlZHVsZU5leHVzT3BlcmF0aW9uQ29tbWFuZEF0dHJpYnV0ZXNIABKC",
+            "AQoxcmVxdWVzdF9jYW5jZWxfbmV4dXNfb3BlcmF0aW9uX2NvbW1hbmRfYXR0",
+            "cmlidXRlcxgTIAEoCzJFLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLlJlcXVl",
+            "c3RDYW5jZWxOZXh1c09wZXJhdGlvbkNvbW1hbmRBdHRyaWJ1dGVzSAASfQou",
+            "cmVzb2x2ZV9vcHRpbWlzdGljX2FjdGl2aXR5X2NvbW1hbmRfYXR0cmlidXRl",
+            "cxgUIAEoCzJDLnRlbXBvcmFsLmFwaS5jb21tYW5kLnYxLlJlc29sdmVPcHRp",
+            "bWlzdGljQWN0aXZpdHlDb21tYW5kQXR0cmlidXRlc0gAEnEKKGZpcmVfb3B0",
+            "aW1pc3RpY190aW1lcl9jb21tYW5kX2F0dHJpYnV0ZXMYFSABKAsyPS50ZW1w",
+            "b3JhbC5hcGkuY29tbWFuZC52MS5GaXJlT3B0aW1pc3RpY1RpbWVyQ29tbWFu",
+            "ZEF0dHJpYnV0ZXNIAEIMCgphdHRyaWJ1dGVzQo4BChppby50ZW1wb3JhbC5h",
+            "cGkuY29tbWFuZC52MUIMTWVzc2FnZVByb3RvUAFaJWdvLnRlbXBvcmFsLmlv",
+            "L2FwaS9jb21tYW5kL3YxO2NvbW1hbmSqAhlUZW1wb3JhbGlvLkFwaS5Db21t",
+            "YW5kLlYx6gIcVGVtcG9yYWxpbzo6QXBpOjpDb21tYW5kOjpWMWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.DurationReflection.Descriptor, global::Temporalio.Api.Enums.V1.WorkflowReflection.Descriptor, global::Temporalio.Api.Enums.V1.CommandTypeReflection.Descriptor, global::Temporalio.Api.Common.V1.MessageReflection.Descriptor, global::Temporalio.Api.Failure.V1.MessageReflection.Descriptor, global::Temporalio.Api.TaskQueue.V1.MessageReflection.Descriptor, global::Temporalio.Api.Workflow.V1.MessageReflection.Descriptor, global::Temporalio.Api.Sdk.V1.UserMetadataReflection.Descriptor, global::Temporalio.Api.Sdk.V1.EventGroupMarkerReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ScheduleActivityTaskCommandAttributes), global::Temporalio.Api.Command.V1.ScheduleActivityTaskCommandAttributes.Parser, new[]{ "ActivityId", "ActivityType", "TaskQueue", "Header", "Input", "ScheduleToCloseTimeout", "ScheduleToStartTimeout", "StartToCloseTimeout", "HeartbeatTimeout", "RetryPolicy", "RequestEagerExecution", "UseWorkflowBuildId", "Priority" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ScheduleActivityTaskCommandAttributes), global::Temporalio.Api.Command.V1.ScheduleActivityTaskCommandAttributes.Parser, new[]{ "ActivityId", "ActivityType", "TaskQueue", "Header", "Input", "ScheduleToCloseTimeout", "ScheduleToStartTimeout", "StartToCloseTimeout", "HeartbeatTimeout", "RetryPolicy", "RequestEagerExecution", "UseWorkflowBuildId", "Priority", "OptimisticStart" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.OptimisticStart), global::Temporalio.Api.Command.V1.OptimisticStart.Parser, new[]{ "StartOffset", "HeartbeatDetails" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.RequestCancelActivityTaskCommandAttributes), global::Temporalio.Api.Command.V1.RequestCancelActivityTaskCommandAttributes.Parser, new[]{ "ScheduledEventId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.StartTimerCommandAttributes), global::Temporalio.Api.Command.V1.StartTimerCommandAttributes.Parser, new[]{ "TimerId", "StartToFireTimeout" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.StartTimerCommandAttributes), global::Temporalio.Api.Command.V1.StartTimerCommandAttributes.Parser, new[]{ "TimerId", "StartToFireTimeout", "OptimisticStart" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes), global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Parser, new[]{ "ScheduledEventId", "Completed", "Canceled", "ResolveOffset" }, new[]{ "Outcome" }, null, null, new pbr::GeneratedClrTypeInfo[] { new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed), global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed.Parser, new[]{ "Result" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled), global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled.Parser, new[]{ "Details" }, null, null, null, null)}),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes), global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes.Parser, new[]{ "TimerId", "FireOffset" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.CompleteWorkflowExecutionCommandAttributes), global::Temporalio.Api.Command.V1.CompleteWorkflowExecutionCommandAttributes.Parser, new[]{ "Result" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.FailWorkflowExecutionCommandAttributes), global::Temporalio.Api.Command.V1.FailWorkflowExecutionCommandAttributes.Parser, new[]{ "Failure" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.CancelTimerCommandAttributes), global::Temporalio.Api.Command.V1.CancelTimerCommandAttributes.Parser, new[]{ "TimerId" }, null, null, null, null),
@@ -216,7 +243,7 @@ namespace Temporalio.Api.Command.V1 {
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ProtocolMessageCommandAttributes), global::Temporalio.Api.Command.V1.ProtocolMessageCommandAttributes.Parser, new[]{ "MessageId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.ScheduleNexusOperationCommandAttributes), global::Temporalio.Api.Command.V1.ScheduleNexusOperationCommandAttributes.Parser, new[]{ "Endpoint", "Service", "Operation", "Input", "ScheduleToCloseTimeout", "NexusHeader", "ScheduleToStartTimeout", "StartToCloseTimeout" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.RequestCancelNexusOperationCommandAttributes), global::Temporalio.Api.Command.V1.RequestCancelNexusOperationCommandAttributes.Parser, new[]{ "ScheduledEventId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.Command), global::Temporalio.Api.Command.V1.Command.Parser, new[]{ "CommandType", "UserMetadata", "EventGroupMarkers", "ScheduleActivityTaskCommandAttributes", "StartTimerCommandAttributes", "CompleteWorkflowExecutionCommandAttributes", "FailWorkflowExecutionCommandAttributes", "RequestCancelActivityTaskCommandAttributes", "CancelTimerCommandAttributes", "CancelWorkflowExecutionCommandAttributes", "RequestCancelExternalWorkflowExecutionCommandAttributes", "RecordMarkerCommandAttributes", "ContinueAsNewWorkflowExecutionCommandAttributes", "StartChildWorkflowExecutionCommandAttributes", "SignalExternalWorkflowExecutionCommandAttributes", "UpsertWorkflowSearchAttributesCommandAttributes", "ProtocolMessageCommandAttributes", "ModifyWorkflowPropertiesCommandAttributes", "ScheduleNexusOperationCommandAttributes", "RequestCancelNexusOperationCommandAttributes" }, new[]{ "Attributes" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Temporalio.Api.Command.V1.Command), global::Temporalio.Api.Command.V1.Command.Parser, new[]{ "CommandType", "UserMetadata", "EventGroupMarkers", "ScheduleActivityTaskCommandAttributes", "StartTimerCommandAttributes", "CompleteWorkflowExecutionCommandAttributes", "FailWorkflowExecutionCommandAttributes", "RequestCancelActivityTaskCommandAttributes", "CancelTimerCommandAttributes", "CancelWorkflowExecutionCommandAttributes", "RequestCancelExternalWorkflowExecutionCommandAttributes", "RecordMarkerCommandAttributes", "ContinueAsNewWorkflowExecutionCommandAttributes", "StartChildWorkflowExecutionCommandAttributes", "SignalExternalWorkflowExecutionCommandAttributes", "UpsertWorkflowSearchAttributesCommandAttributes", "ProtocolMessageCommandAttributes", "ModifyWorkflowPropertiesCommandAttributes", "ScheduleNexusOperationCommandAttributes", "RequestCancelNexusOperationCommandAttributes", "ResolveOptimisticActivityCommandAttributes", "FireOptimisticTimerCommandAttributes" }, new[]{ "Attributes" }, null, null, null)
           }));
     }
     #endregion
@@ -270,6 +297,7 @@ namespace Temporalio.Api.Command.V1 {
       requestEagerExecution_ = other.requestEagerExecution_;
       useWorkflowBuildId_ = other.useWorkflowBuildId_;
       priority_ = other.priority_ != null ? other.priority_.Clone() : null;
+      optimisticStart_ = other.optimisticStart_ != null ? other.optimisticStart_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -483,6 +511,24 @@ namespace Temporalio.Api.Command.V1 {
       }
     }
 
+    /// <summary>Field number for the "optimistic_start" field.</summary>
+    public const int OptimisticStartFieldNumber = 15;
+    private global::Temporalio.Api.Command.V1.OptimisticStart optimisticStart_;
+    /// <summary>
+    /// Set when the worker already started executing this activity inside a speculation window.
+    /// The activity is recorded as started by this worker, like an eager activity. Only valid for
+    /// activities on the workflow's task queue, when the namespace has the `optimistic_start`
+    /// capability.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.OptimisticStart OptimisticStart {
+      get { return optimisticStart_; }
+      set {
+        optimisticStart_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -511,6 +557,7 @@ namespace Temporalio.Api.Command.V1 {
       if (RequestEagerExecution != other.RequestEagerExecution) return false;
       if (UseWorkflowBuildId != other.UseWorkflowBuildId) return false;
       if (!object.Equals(Priority, other.Priority)) return false;
+      if (!object.Equals(OptimisticStart, other.OptimisticStart)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -531,6 +578,7 @@ namespace Temporalio.Api.Command.V1 {
       if (RequestEagerExecution != false) hash ^= RequestEagerExecution.GetHashCode();
       if (UseWorkflowBuildId != false) hash ^= UseWorkflowBuildId.GetHashCode();
       if (priority_ != null) hash ^= Priority.GetHashCode();
+      if (optimisticStart_ != null) hash ^= OptimisticStart.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -601,6 +649,10 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(114);
         output.WriteMessage(Priority);
       }
+      if (optimisticStart_ != null) {
+        output.WriteRawTag(122);
+        output.WriteMessage(OptimisticStart);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -663,6 +715,10 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(114);
         output.WriteMessage(Priority);
       }
+      if (optimisticStart_ != null) {
+        output.WriteRawTag(122);
+        output.WriteMessage(OptimisticStart);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -711,6 +767,9 @@ namespace Temporalio.Api.Command.V1 {
       }
       if (priority_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Priority);
+      }
+      if (optimisticStart_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(OptimisticStart);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -792,6 +851,12 @@ namespace Temporalio.Api.Command.V1 {
           Priority = new global::Temporalio.Api.Common.V1.Priority();
         }
         Priority.MergeFrom(other.Priority);
+      }
+      if (other.optimisticStart_ != null) {
+        if (optimisticStart_ == null) {
+          OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+        }
+        OptimisticStart.MergeFrom(other.OptimisticStart);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -888,6 +953,13 @@ namespace Temporalio.Api.Command.V1 {
               Priority = new global::Temporalio.Api.Common.V1.Priority();
             }
             input.ReadMessage(Priority);
+            break;
+          }
+          case 122: {
+            if (optimisticStart_ == null) {
+              OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+            }
+            input.ReadMessage(OptimisticStart);
             break;
           }
         }
@@ -987,6 +1059,268 @@ namespace Temporalio.Api.Command.V1 {
             input.ReadMessage(Priority);
             break;
           }
+          case 122: {
+            if (optimisticStart_ == null) {
+              OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+            }
+            input.ReadMessage(OptimisticStart);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// Marks a command the worker already started executing inside a speculation window, before the
+  /// server knew about it.
+  /// </summary>
+  public sealed partial class OptimisticStart : pb::IMessage<OptimisticStart>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<OptimisticStart> _parser = new pb::MessageParser<OptimisticStart>(() => new OptimisticStart());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<OptimisticStart> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public OptimisticStart() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public OptimisticStart(OptimisticStart other) : this() {
+      startOffset_ = other.startOffset_ != null ? other.startOffset_.Clone() : null;
+      heartbeatDetails_ = other.heartbeatDetails_ != null ? other.heartbeatDetails_.Clone() : null;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public OptimisticStart Clone() {
+      return new OptimisticStart(this);
+    }
+
+    /// <summary>Field number for the "start_offset" field.</summary>
+    public const int StartOffsetFieldNumber = 1;
+    private global::Google.Protobuf.WellKnownTypes.Duration startOffset_;
+    /// <summary>
+    /// Time between the worker receiving the current workflow task and starting this command,
+    /// measured on the worker's monotonic clock.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Duration StartOffset {
+      get { return startOffset_; }
+      set {
+        startOffset_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "heartbeat_details" field.</summary>
+    public const int HeartbeatDetailsFieldNumber = 2;
+    private global::Temporalio.Api.Common.V1.Payloads heartbeatDetails_;
+    /// <summary>
+    /// ScheduleActivityTask only: details from the latest local heartbeat, if any.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Common.V1.Payloads HeartbeatDetails {
+      get { return heartbeatDetails_; }
+      set {
+        heartbeatDetails_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as OptimisticStart);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(OptimisticStart other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!object.Equals(StartOffset, other.StartOffset)) return false;
+      if (!object.Equals(HeartbeatDetails, other.HeartbeatDetails)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (startOffset_ != null) hash ^= StartOffset.GetHashCode();
+      if (heartbeatDetails_ != null) hash ^= HeartbeatDetails.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (startOffset_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(StartOffset);
+      }
+      if (heartbeatDetails_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(HeartbeatDetails);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (startOffset_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(StartOffset);
+      }
+      if (heartbeatDetails_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(HeartbeatDetails);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (startOffset_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(StartOffset);
+      }
+      if (heartbeatDetails_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(HeartbeatDetails);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(OptimisticStart other) {
+      if (other == null) {
+        return;
+      }
+      if (other.startOffset_ != null) {
+        if (startOffset_ == null) {
+          StartOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+        }
+        StartOffset.MergeFrom(other.StartOffset);
+      }
+      if (other.heartbeatDetails_ != null) {
+        if (heartbeatDetails_ == null) {
+          HeartbeatDetails = new global::Temporalio.Api.Common.V1.Payloads();
+        }
+        HeartbeatDetails.MergeFrom(other.HeartbeatDetails);
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            if (startOffset_ == null) {
+              StartOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(StartOffset);
+            break;
+          }
+          case 18: {
+            if (heartbeatDetails_ == null) {
+              HeartbeatDetails = new global::Temporalio.Api.Common.V1.Payloads();
+            }
+            input.ReadMessage(HeartbeatDetails);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            if (startOffset_ == null) {
+              StartOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(StartOffset);
+            break;
+          }
+          case 18: {
+            if (heartbeatDetails_ == null) {
+              HeartbeatDetails = new global::Temporalio.Api.Common.V1.Payloads();
+            }
+            input.ReadMessage(HeartbeatDetails);
+            break;
+          }
         }
       }
     }
@@ -1008,7 +1342,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1200,7 +1534,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[2]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1222,6 +1556,7 @@ namespace Temporalio.Api.Command.V1 {
     public StartTimerCommandAttributes(StartTimerCommandAttributes other) : this() {
       timerId_ = other.timerId_;
       startToFireTimeout_ = other.startToFireTimeout_ != null ? other.startToFireTimeout_.Clone() : null;
+      optimisticStart_ = other.optimisticStart_ != null ? other.optimisticStart_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1265,6 +1600,22 @@ namespace Temporalio.Api.Command.V1 {
       }
     }
 
+    /// <summary>Field number for the "optimistic_start" field.</summary>
+    public const int OptimisticStartFieldNumber = 3;
+    private global::Temporalio.Api.Command.V1.OptimisticStart optimisticStart_;
+    /// <summary>
+    /// Set when the worker already started this timer inside a speculation window. The timer
+    /// expires at the backdated start time plus `start_to_fire_timeout`.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.OptimisticStart OptimisticStart {
+      get { return optimisticStart_; }
+      set {
+        optimisticStart_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1282,6 +1633,7 @@ namespace Temporalio.Api.Command.V1 {
       }
       if (TimerId != other.TimerId) return false;
       if (!object.Equals(StartToFireTimeout, other.StartToFireTimeout)) return false;
+      if (!object.Equals(OptimisticStart, other.OptimisticStart)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1291,6 +1643,7 @@ namespace Temporalio.Api.Command.V1 {
       int hash = 1;
       if (TimerId.Length != 0) hash ^= TimerId.GetHashCode();
       if (startToFireTimeout_ != null) hash ^= StartToFireTimeout.GetHashCode();
+      if (optimisticStart_ != null) hash ^= OptimisticStart.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1317,6 +1670,10 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(18);
         output.WriteMessage(StartToFireTimeout);
       }
+      if (optimisticStart_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(OptimisticStart);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1335,6 +1692,10 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(18);
         output.WriteMessage(StartToFireTimeout);
       }
+      if (optimisticStart_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(OptimisticStart);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1350,6 +1711,9 @@ namespace Temporalio.Api.Command.V1 {
       }
       if (startToFireTimeout_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(StartToFireTimeout);
+      }
+      if (optimisticStart_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(OptimisticStart);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1371,6 +1735,12 @@ namespace Temporalio.Api.Command.V1 {
           StartToFireTimeout = new global::Google.Protobuf.WellKnownTypes.Duration();
         }
         StartToFireTimeout.MergeFrom(other.StartToFireTimeout);
+      }
+      if (other.optimisticStart_ != null) {
+        if (optimisticStart_ == null) {
+          OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+        }
+        OptimisticStart.MergeFrom(other.OptimisticStart);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1396,6 +1766,13 @@ namespace Temporalio.Api.Command.V1 {
               StartToFireTimeout = new global::Google.Protobuf.WellKnownTypes.Duration();
             }
             input.ReadMessage(StartToFireTimeout);
+            break;
+          }
+          case 26: {
+            if (optimisticStart_ == null) {
+              OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+            }
+            input.ReadMessage(OptimisticStart);
             break;
           }
         }
@@ -1424,6 +1801,1042 @@ namespace Temporalio.Api.Command.V1 {
             input.ReadMessage(StartToFireTimeout);
             break;
           }
+          case 26: {
+            if (optimisticStart_ == null) {
+              OptimisticStart = new global::Temporalio.Api.Command.V1.OptimisticStart();
+            }
+            input.ReadMessage(OptimisticStart);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// Records an outcome the workflow observed for an activity started optimistically earlier in the
+  /// same command list. Produces `ACTIVITY_TASK_STARTED` followed by the outcome event.
+  /// </summary>
+  public sealed partial class ResolveOptimisticActivityCommandAttributes : pb::IMessage<ResolveOptimisticActivityCommandAttributes>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ResolveOptimisticActivityCommandAttributes> _parser = new pb::MessageParser<ResolveOptimisticActivityCommandAttributes>(() => new ResolveOptimisticActivityCommandAttributes());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ResolveOptimisticActivityCommandAttributes> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[4]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ResolveOptimisticActivityCommandAttributes() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ResolveOptimisticActivityCommandAttributes(ResolveOptimisticActivityCommandAttributes other) : this() {
+      scheduledEventId_ = other.scheduledEventId_;
+      resolveOffset_ = other.resolveOffset_ != null ? other.resolveOffset_.Clone() : null;
+      switch (other.OutcomeCase) {
+        case OutcomeOneofCase.Completed:
+          Completed = other.Completed.Clone();
+          break;
+        case OutcomeOneofCase.Canceled:
+          Canceled = other.Canceled.Clone();
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ResolveOptimisticActivityCommandAttributes Clone() {
+      return new ResolveOptimisticActivityCommandAttributes(this);
+    }
+
+    /// <summary>Field number for the "scheduled_event_id" field.</summary>
+    public const int ScheduledEventIdFieldNumber = 1;
+    private long scheduledEventId_;
+    /// <summary>
+    /// The `ACTIVITY_TASK_SCHEDULED` event id of the activity, predicted by the worker.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long ScheduledEventId {
+      get { return scheduledEventId_; }
+      set {
+        scheduledEventId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "completed" field.</summary>
+    public const int CompletedFieldNumber = 2;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed Completed {
+      get { return outcomeCase_ == OutcomeOneofCase.Completed ? (global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed) outcome_ : null; }
+      set {
+        outcome_ = value;
+        outcomeCase_ = value == null ? OutcomeOneofCase.None : OutcomeOneofCase.Completed;
+      }
+    }
+
+    /// <summary>Field number for the "canceled" field.</summary>
+    public const int CanceledFieldNumber = 3;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled Canceled {
+      get { return outcomeCase_ == OutcomeOneofCase.Canceled ? (global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled) outcome_ : null; }
+      set {
+        outcome_ = value;
+        outcomeCase_ = value == null ? OutcomeOneofCase.None : OutcomeOneofCase.Canceled;
+      }
+    }
+
+    /// <summary>Field number for the "resolve_offset" field.</summary>
+    public const int ResolveOffsetFieldNumber = 4;
+    private global::Google.Protobuf.WellKnownTypes.Duration resolveOffset_;
+    /// <summary>
+    /// Time between the worker receiving the current workflow task and the workflow observing
+    /// this outcome, measured on the worker's monotonic clock.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Duration ResolveOffset {
+      get { return resolveOffset_; }
+      set {
+        resolveOffset_ = value;
+      }
+    }
+
+    private object outcome_;
+    /// <summary>Enum of possible cases for the "outcome" oneof.</summary>
+    public enum OutcomeOneofCase {
+      None = 0,
+      Completed = 2,
+      Canceled = 3,
+    }
+    private OutcomeOneofCase outcomeCase_ = OutcomeOneofCase.None;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public OutcomeOneofCase OutcomeCase {
+      get { return outcomeCase_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearOutcome() {
+      outcomeCase_ = OutcomeOneofCase.None;
+      outcome_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ResolveOptimisticActivityCommandAttributes);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ResolveOptimisticActivityCommandAttributes other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (ScheduledEventId != other.ScheduledEventId) return false;
+      if (!object.Equals(Completed, other.Completed)) return false;
+      if (!object.Equals(Canceled, other.Canceled)) return false;
+      if (!object.Equals(ResolveOffset, other.ResolveOffset)) return false;
+      if (OutcomeCase != other.OutcomeCase) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (ScheduledEventId != 0L) hash ^= ScheduledEventId.GetHashCode();
+      if (outcomeCase_ == OutcomeOneofCase.Completed) hash ^= Completed.GetHashCode();
+      if (outcomeCase_ == OutcomeOneofCase.Canceled) hash ^= Canceled.GetHashCode();
+      if (resolveOffset_ != null) hash ^= ResolveOffset.GetHashCode();
+      hash ^= (int) outcomeCase_;
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (ScheduledEventId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(ScheduledEventId);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Completed) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Completed);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Canceled) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Canceled);
+      }
+      if (resolveOffset_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(ResolveOffset);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (ScheduledEventId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(ScheduledEventId);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Completed) {
+        output.WriteRawTag(18);
+        output.WriteMessage(Completed);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Canceled) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Canceled);
+      }
+      if (resolveOffset_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(ResolveOffset);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (ScheduledEventId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ScheduledEventId);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Completed) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Completed);
+      }
+      if (outcomeCase_ == OutcomeOneofCase.Canceled) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Canceled);
+      }
+      if (resolveOffset_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ResolveOffset);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ResolveOptimisticActivityCommandAttributes other) {
+      if (other == null) {
+        return;
+      }
+      if (other.ScheduledEventId != 0L) {
+        ScheduledEventId = other.ScheduledEventId;
+      }
+      if (other.resolveOffset_ != null) {
+        if (resolveOffset_ == null) {
+          ResolveOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+        }
+        ResolveOffset.MergeFrom(other.ResolveOffset);
+      }
+      switch (other.OutcomeCase) {
+        case OutcomeOneofCase.Completed:
+          if (Completed == null) {
+            Completed = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed();
+          }
+          Completed.MergeFrom(other.Completed);
+          break;
+        case OutcomeOneofCase.Canceled:
+          if (Canceled == null) {
+            Canceled = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled();
+          }
+          Canceled.MergeFrom(other.Canceled);
+          break;
+      }
+
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            ScheduledEventId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed();
+            if (outcomeCase_ == OutcomeOneofCase.Completed) {
+              subBuilder.MergeFrom(Completed);
+            }
+            input.ReadMessage(subBuilder);
+            Completed = subBuilder;
+            break;
+          }
+          case 26: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled();
+            if (outcomeCase_ == OutcomeOneofCase.Canceled) {
+              subBuilder.MergeFrom(Canceled);
+            }
+            input.ReadMessage(subBuilder);
+            Canceled = subBuilder;
+            break;
+          }
+          case 34: {
+            if (resolveOffset_ == null) {
+              ResolveOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(ResolveOffset);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            ScheduledEventId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Completed();
+            if (outcomeCase_ == OutcomeOneofCase.Completed) {
+              subBuilder.MergeFrom(Completed);
+            }
+            input.ReadMessage(subBuilder);
+            Completed = subBuilder;
+            break;
+          }
+          case 26: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Types.Canceled();
+            if (outcomeCase_ == OutcomeOneofCase.Canceled) {
+              subBuilder.MergeFrom(Canceled);
+            }
+            input.ReadMessage(subBuilder);
+            Canceled = subBuilder;
+            break;
+          }
+          case 34: {
+            if (resolveOffset_ == null) {
+              ResolveOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(ResolveOffset);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+    #region Nested types
+    /// <summary>Container for nested types declared in the ResolveOptimisticActivityCommandAttributes message type.</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static partial class Types {
+      public sealed partial class Completed : pb::IMessage<Completed>
+      #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          , pb::IBufferMessage
+      #endif
+      {
+        private static readonly pb::MessageParser<Completed> _parser = new pb::MessageParser<Completed>(() => new Completed());
+        private pb::UnknownFieldSet _unknownFields;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pb::MessageParser<Completed> Parser { get { return _parser; } }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pbr::MessageDescriptor Descriptor {
+          get { return global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Descriptor.NestedTypes[0]; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        pbr::MessageDescriptor pb::IMessage.Descriptor {
+          get { return Descriptor; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Completed() {
+          OnConstruction();
+        }
+
+        partial void OnConstruction();
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Completed(Completed other) : this() {
+          result_ = other.result_ != null ? other.result_.Clone() : null;
+          _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Completed Clone() {
+          return new Completed(this);
+        }
+
+        /// <summary>Field number for the "result" field.</summary>
+        public const int ResultFieldNumber = 1;
+        private global::Temporalio.Api.Common.V1.Payloads result_;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public global::Temporalio.Api.Common.V1.Payloads Result {
+          get { return result_; }
+          set {
+            result_ = value;
+          }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override bool Equals(object other) {
+          return Equals(other as Completed);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool Equals(Completed other) {
+          if (ReferenceEquals(other, null)) {
+            return false;
+          }
+          if (ReferenceEquals(other, this)) {
+            return true;
+          }
+          if (!object.Equals(Result, other.Result)) return false;
+          return Equals(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override int GetHashCode() {
+          int hash = 1;
+          if (result_ != null) hash ^= Result.GetHashCode();
+          if (_unknownFields != null) {
+            hash ^= _unknownFields.GetHashCode();
+          }
+          return hash;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override string ToString() {
+          return pb::JsonFormatter.ToDiagnosticString(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void WriteTo(pb::CodedOutputStream output) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          output.WriteRawMessage(this);
+        #else
+          if (result_ != null) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Result);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(output);
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+          if (result_ != null) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Result);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(ref output);
+          }
+        }
+        #endif
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public int CalculateSize() {
+          int size = 0;
+          if (result_ != null) {
+            size += 1 + pb::CodedOutputStream.ComputeMessageSize(Result);
+          }
+          if (_unknownFields != null) {
+            size += _unknownFields.CalculateSize();
+          }
+          return size;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(Completed other) {
+          if (other == null) {
+            return;
+          }
+          if (other.result_ != null) {
+            if (result_ == null) {
+              Result = new global::Temporalio.Api.Common.V1.Payloads();
+            }
+            Result.MergeFrom(other.Result);
+          }
+          _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(pb::CodedInputStream input) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          input.ReadRawMessage(this);
+        #else
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+            switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+                break;
+              case 10: {
+                if (result_ == null) {
+                  Result = new global::Temporalio.Api.Common.V1.Payloads();
+                }
+                input.ReadMessage(Result);
+                break;
+              }
+            }
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+            switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                break;
+              case 10: {
+                if (result_ == null) {
+                  Result = new global::Temporalio.Api.Common.V1.Payloads();
+                }
+                input.ReadMessage(Result);
+                break;
+              }
+            }
+          }
+        }
+        #endif
+
+      }
+
+      /// <summary>
+      /// Only valid after a `RequestCancelActivityTask` command for the same activity.
+      /// </summary>
+      public sealed partial class Canceled : pb::IMessage<Canceled>
+      #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          , pb::IBufferMessage
+      #endif
+      {
+        private static readonly pb::MessageParser<Canceled> _parser = new pb::MessageParser<Canceled>(() => new Canceled());
+        private pb::UnknownFieldSet _unknownFields;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pb::MessageParser<Canceled> Parser { get { return _parser; } }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pbr::MessageDescriptor Descriptor {
+          get { return global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes.Descriptor.NestedTypes[1]; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        pbr::MessageDescriptor pb::IMessage.Descriptor {
+          get { return Descriptor; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Canceled() {
+          OnConstruction();
+        }
+
+        partial void OnConstruction();
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Canceled(Canceled other) : this() {
+          details_ = other.details_ != null ? other.details_.Clone() : null;
+          _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public Canceled Clone() {
+          return new Canceled(this);
+        }
+
+        /// <summary>Field number for the "details" field.</summary>
+        public const int DetailsFieldNumber = 1;
+        private global::Temporalio.Api.Common.V1.Payloads details_;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public global::Temporalio.Api.Common.V1.Payloads Details {
+          get { return details_; }
+          set {
+            details_ = value;
+          }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override bool Equals(object other) {
+          return Equals(other as Canceled);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool Equals(Canceled other) {
+          if (ReferenceEquals(other, null)) {
+            return false;
+          }
+          if (ReferenceEquals(other, this)) {
+            return true;
+          }
+          if (!object.Equals(Details, other.Details)) return false;
+          return Equals(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override int GetHashCode() {
+          int hash = 1;
+          if (details_ != null) hash ^= Details.GetHashCode();
+          if (_unknownFields != null) {
+            hash ^= _unknownFields.GetHashCode();
+          }
+          return hash;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override string ToString() {
+          return pb::JsonFormatter.ToDiagnosticString(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void WriteTo(pb::CodedOutputStream output) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          output.WriteRawMessage(this);
+        #else
+          if (details_ != null) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Details);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(output);
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+          if (details_ != null) {
+            output.WriteRawTag(10);
+            output.WriteMessage(Details);
+          }
+          if (_unknownFields != null) {
+            _unknownFields.WriteTo(ref output);
+          }
+        }
+        #endif
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public int CalculateSize() {
+          int size = 0;
+          if (details_ != null) {
+            size += 1 + pb::CodedOutputStream.ComputeMessageSize(Details);
+          }
+          if (_unknownFields != null) {
+            size += _unknownFields.CalculateSize();
+          }
+          return size;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(Canceled other) {
+          if (other == null) {
+            return;
+          }
+          if (other.details_ != null) {
+            if (details_ == null) {
+              Details = new global::Temporalio.Api.Common.V1.Payloads();
+            }
+            Details.MergeFrom(other.Details);
+          }
+          _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(pb::CodedInputStream input) {
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+          input.ReadRawMessage(this);
+        #else
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+            switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+                break;
+              case 10: {
+                if (details_ == null) {
+                  Details = new global::Temporalio.Api.Common.V1.Payloads();
+                }
+                input.ReadMessage(Details);
+                break;
+              }
+            }
+          }
+        #endif
+        }
+
+        #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+          uint tag;
+          while ((tag = input.ReadTag()) != 0) {
+            switch(tag) {
+              default:
+                _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                break;
+              case 10: {
+                if (details_ == null) {
+                  Details = new global::Temporalio.Api.Common.V1.Payloads();
+                }
+                input.ReadMessage(Details);
+                break;
+              }
+            }
+          }
+        }
+        #endif
+
+      }
+
+    }
+    #endregion
+
+  }
+
+  /// <summary>
+  /// Records that a timer started optimistically earlier in the same command list fired, and that
+  /// the workflow observed it. Produces `TIMER_FIRED`.
+  /// </summary>
+  public sealed partial class FireOptimisticTimerCommandAttributes : pb::IMessage<FireOptimisticTimerCommandAttributes>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<FireOptimisticTimerCommandAttributes> _parser = new pb::MessageParser<FireOptimisticTimerCommandAttributes>(() => new FireOptimisticTimerCommandAttributes());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<FireOptimisticTimerCommandAttributes> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[5]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FireOptimisticTimerCommandAttributes() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FireOptimisticTimerCommandAttributes(FireOptimisticTimerCommandAttributes other) : this() {
+      timerId_ = other.timerId_;
+      fireOffset_ = other.fireOffset_ != null ? other.fireOffset_.Clone() : null;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FireOptimisticTimerCommandAttributes Clone() {
+      return new FireOptimisticTimerCommandAttributes(this);
+    }
+
+    /// <summary>Field number for the "timer_id" field.</summary>
+    public const int TimerIdFieldNumber = 1;
+    private string timerId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string TimerId {
+      get { return timerId_; }
+      set {
+        timerId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "fire_offset" field.</summary>
+    public const int FireOffsetFieldNumber = 2;
+    private global::Google.Protobuf.WellKnownTypes.Duration fireOffset_;
+    /// <summary>
+    /// Time between the worker receiving the current workflow task and the workflow observing the
+    /// timer firing, measured on the worker's monotonic clock.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Google.Protobuf.WellKnownTypes.Duration FireOffset {
+      get { return fireOffset_; }
+      set {
+        fireOffset_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as FireOptimisticTimerCommandAttributes);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(FireOptimisticTimerCommandAttributes other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (TimerId != other.TimerId) return false;
+      if (!object.Equals(FireOffset, other.FireOffset)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (TimerId.Length != 0) hash ^= TimerId.GetHashCode();
+      if (fireOffset_ != null) hash ^= FireOffset.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (TimerId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(TimerId);
+      }
+      if (fireOffset_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(FireOffset);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (TimerId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(TimerId);
+      }
+      if (fireOffset_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(FireOffset);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (TimerId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(TimerId);
+      }
+      if (fireOffset_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(FireOffset);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(FireOptimisticTimerCommandAttributes other) {
+      if (other == null) {
+        return;
+      }
+      if (other.TimerId.Length != 0) {
+        TimerId = other.TimerId;
+      }
+      if (other.fireOffset_ != null) {
+        if (fireOffset_ == null) {
+          FireOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+        }
+        FireOffset.MergeFrom(other.FireOffset);
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            TimerId = input.ReadString();
+            break;
+          }
+          case 18: {
+            if (fireOffset_ == null) {
+              FireOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(FireOffset);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            TimerId = input.ReadString();
+            break;
+          }
+          case 18: {
+            if (fireOffset_ == null) {
+              FireOffset = new global::Google.Protobuf.WellKnownTypes.Duration();
+            }
+            input.ReadMessage(FireOffset);
+            break;
+          }
         }
       }
     }
@@ -1445,7 +2858,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1643,7 +3056,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[4]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1841,7 +3254,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2033,7 +3446,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2231,7 +3644,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2621,7 +4034,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3082,7 +4495,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[9]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3280,7 +4693,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[10]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3483,7 +4896,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[11]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3790,7 +5203,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[12]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4674,7 +6087,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[13]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5673,7 +7086,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[14]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[17]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5865,7 +7278,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[15]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[18]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6388,7 +7801,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[16]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[19]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6581,7 +7994,7 @@ namespace Temporalio.Api.Command.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[17]; }
+      get { return global::Temporalio.Api.Command.V1.MessageReflection.Descriptor.MessageTypes[20]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6655,6 +8068,12 @@ namespace Temporalio.Api.Command.V1 {
           break;
         case AttributesOneofCase.RequestCancelNexusOperationCommandAttributes:
           RequestCancelNexusOperationCommandAttributes = other.RequestCancelNexusOperationCommandAttributes.Clone();
+          break;
+        case AttributesOneofCase.ResolveOptimisticActivityCommandAttributes:
+          ResolveOptimisticActivityCommandAttributes = other.ResolveOptimisticActivityCommandAttributes.Clone();
+          break;
+        case AttributesOneofCase.FireOptimisticTimerCommandAttributes:
+          FireOptimisticTimerCommandAttributes = other.FireOptimisticTimerCommandAttributes.Clone();
           break;
       }
 
@@ -6924,6 +8343,30 @@ namespace Temporalio.Api.Command.V1 {
       }
     }
 
+    /// <summary>Field number for the "resolve_optimistic_activity_command_attributes" field.</summary>
+    public const int ResolveOptimisticActivityCommandAttributesFieldNumber = 20;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes ResolveOptimisticActivityCommandAttributes {
+      get { return attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes ? (global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes) attributes_ : null; }
+      set {
+        attributes_ = value;
+        attributesCase_ = value == null ? AttributesOneofCase.None : AttributesOneofCase.ResolveOptimisticActivityCommandAttributes;
+      }
+    }
+
+    /// <summary>Field number for the "fire_optimistic_timer_command_attributes" field.</summary>
+    public const int FireOptimisticTimerCommandAttributesFieldNumber = 21;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes FireOptimisticTimerCommandAttributes {
+      get { return attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes ? (global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes) attributes_ : null; }
+      set {
+        attributes_ = value;
+        attributesCase_ = value == null ? AttributesOneofCase.None : AttributesOneofCase.FireOptimisticTimerCommandAttributes;
+      }
+    }
+
     private object attributes_;
     /// <summary>Enum of possible cases for the "attributes" oneof.</summary>
     public enum AttributesOneofCase {
@@ -6945,6 +8388,8 @@ namespace Temporalio.Api.Command.V1 {
       ModifyWorkflowPropertiesCommandAttributes = 17,
       ScheduleNexusOperationCommandAttributes = 18,
       RequestCancelNexusOperationCommandAttributes = 19,
+      ResolveOptimisticActivityCommandAttributes = 20,
+      FireOptimisticTimerCommandAttributes = 21,
     }
     private AttributesOneofCase attributesCase_ = AttributesOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6995,6 +8440,8 @@ namespace Temporalio.Api.Command.V1 {
       if (!object.Equals(ModifyWorkflowPropertiesCommandAttributes, other.ModifyWorkflowPropertiesCommandAttributes)) return false;
       if (!object.Equals(ScheduleNexusOperationCommandAttributes, other.ScheduleNexusOperationCommandAttributes)) return false;
       if (!object.Equals(RequestCancelNexusOperationCommandAttributes, other.RequestCancelNexusOperationCommandAttributes)) return false;
+      if (!object.Equals(ResolveOptimisticActivityCommandAttributes, other.ResolveOptimisticActivityCommandAttributes)) return false;
+      if (!object.Equals(FireOptimisticTimerCommandAttributes, other.FireOptimisticTimerCommandAttributes)) return false;
       if (AttributesCase != other.AttributesCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -7023,6 +8470,8 @@ namespace Temporalio.Api.Command.V1 {
       if (attributesCase_ == AttributesOneofCase.ModifyWorkflowPropertiesCommandAttributes) hash ^= ModifyWorkflowPropertiesCommandAttributes.GetHashCode();
       if (attributesCase_ == AttributesOneofCase.ScheduleNexusOperationCommandAttributes) hash ^= ScheduleNexusOperationCommandAttributes.GetHashCode();
       if (attributesCase_ == AttributesOneofCase.RequestCancelNexusOperationCommandAttributes) hash ^= RequestCancelNexusOperationCommandAttributes.GetHashCode();
+      if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) hash ^= ResolveOptimisticActivityCommandAttributes.GetHashCode();
+      if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) hash ^= FireOptimisticTimerCommandAttributes.GetHashCode();
       hash ^= (int) attributesCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -7114,6 +8563,14 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(154, 1);
         output.WriteMessage(RequestCancelNexusOperationCommandAttributes);
       }
+      if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) {
+        output.WriteRawTag(162, 1);
+        output.WriteMessage(ResolveOptimisticActivityCommandAttributes);
+      }
+      if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(FireOptimisticTimerCommandAttributes);
+      }
       if (userMetadata_ != null) {
         output.WriteRawTag(234, 18);
         output.WriteMessage(UserMetadata);
@@ -7201,6 +8658,14 @@ namespace Temporalio.Api.Command.V1 {
         output.WriteRawTag(154, 1);
         output.WriteMessage(RequestCancelNexusOperationCommandAttributes);
       }
+      if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) {
+        output.WriteRawTag(162, 1);
+        output.WriteMessage(ResolveOptimisticActivityCommandAttributes);
+      }
+      if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) {
+        output.WriteRawTag(170, 1);
+        output.WriteMessage(FireOptimisticTimerCommandAttributes);
+      }
       if (userMetadata_ != null) {
         output.WriteRawTag(234, 18);
         output.WriteMessage(UserMetadata);
@@ -7273,6 +8738,12 @@ namespace Temporalio.Api.Command.V1 {
       }
       if (attributesCase_ == AttributesOneofCase.RequestCancelNexusOperationCommandAttributes) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(RequestCancelNexusOperationCommandAttributes);
+      }
+      if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(ResolveOptimisticActivityCommandAttributes);
+      }
+      if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(FireOptimisticTimerCommandAttributes);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7398,6 +8869,18 @@ namespace Temporalio.Api.Command.V1 {
             RequestCancelNexusOperationCommandAttributes = new global::Temporalio.Api.Command.V1.RequestCancelNexusOperationCommandAttributes();
           }
           RequestCancelNexusOperationCommandAttributes.MergeFrom(other.RequestCancelNexusOperationCommandAttributes);
+          break;
+        case AttributesOneofCase.ResolveOptimisticActivityCommandAttributes:
+          if (ResolveOptimisticActivityCommandAttributes == null) {
+            ResolveOptimisticActivityCommandAttributes = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes();
+          }
+          ResolveOptimisticActivityCommandAttributes.MergeFrom(other.ResolveOptimisticActivityCommandAttributes);
+          break;
+        case AttributesOneofCase.FireOptimisticTimerCommandAttributes:
+          if (FireOptimisticTimerCommandAttributes == null) {
+            FireOptimisticTimerCommandAttributes = new global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes();
+          }
+          FireOptimisticTimerCommandAttributes.MergeFrom(other.FireOptimisticTimerCommandAttributes);
           break;
       }
 
@@ -7571,6 +9054,24 @@ namespace Temporalio.Api.Command.V1 {
             }
             input.ReadMessage(subBuilder);
             RequestCancelNexusOperationCommandAttributes = subBuilder;
+            break;
+          }
+          case 162: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes();
+            if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) {
+              subBuilder.MergeFrom(ResolveOptimisticActivityCommandAttributes);
+            }
+            input.ReadMessage(subBuilder);
+            ResolveOptimisticActivityCommandAttributes = subBuilder;
+            break;
+          }
+          case 170: {
+            global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes subBuilder = new global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes();
+            if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) {
+              subBuilder.MergeFrom(FireOptimisticTimerCommandAttributes);
+            }
+            input.ReadMessage(subBuilder);
+            FireOptimisticTimerCommandAttributes = subBuilder;
             break;
           }
           case 2410: {
@@ -7754,6 +9255,24 @@ namespace Temporalio.Api.Command.V1 {
             }
             input.ReadMessage(subBuilder);
             RequestCancelNexusOperationCommandAttributes = subBuilder;
+            break;
+          }
+          case 162: {
+            global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes subBuilder = new global::Temporalio.Api.Command.V1.ResolveOptimisticActivityCommandAttributes();
+            if (attributesCase_ == AttributesOneofCase.ResolveOptimisticActivityCommandAttributes) {
+              subBuilder.MergeFrom(ResolveOptimisticActivityCommandAttributes);
+            }
+            input.ReadMessage(subBuilder);
+            ResolveOptimisticActivityCommandAttributes = subBuilder;
+            break;
+          }
+          case 170: {
+            global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes subBuilder = new global::Temporalio.Api.Command.V1.FireOptimisticTimerCommandAttributes();
+            if (attributesCase_ == AttributesOneofCase.FireOptimisticTimerCommandAttributes) {
+              subBuilder.MergeFrom(FireOptimisticTimerCommandAttributes);
+            }
+            input.ReadMessage(subBuilder);
+            FireOptimisticTimerCommandAttributes = subBuilder;
             break;
           }
           case 2410: {
