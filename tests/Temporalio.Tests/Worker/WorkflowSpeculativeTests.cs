@@ -38,6 +38,8 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
 
         public bool SawCancel { get; private set; }
 
+        public ConcurrentDictionary<string, ActivityTimeouts> Timeouts { get; } = new();
+
         [Activity]
         public string Echo(string value) => value;
 
@@ -49,6 +51,17 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             await Gate(workflowId, gate).Task.WaitAsync(
                 ActivityExecutionContext.Current.CancellationToken);
             return value;
+        }
+
+        [Activity]
+        public void RecordTimeouts(string label)
+        {
+            var info = ActivityExecutionContext.Current.Info;
+            Timeouts[label] = new(
+                IsOptimistic(info.TaskToken),
+                info.ScheduleToCloseTimeout,
+                info.StartToCloseTimeout,
+                info.HeartbeatTimeout);
         }
 
         [Activity]
@@ -246,6 +259,33 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             });
             blockExited = true;
             await outliving!;
+        }
+    }
+
+    [Workflow]
+    public class TimeoutsWorkflow
+    {
+        [WorkflowRun]
+        public async Task RunAsync()
+        {
+            static ActivityOptions StartToCloseOnly() =>
+                new() { StartToCloseTimeout = TimeSpan.FromSeconds(30) };
+            static ActivityOptions LongHeartbeat() => new()
+            {
+                StartToCloseTimeout = TimeSpan.FromSeconds(30),
+                HeartbeatTimeout = TimeSpan.FromSeconds(45),
+            };
+            await Workflow.ExecuteActivityAsync(
+                (Activities a) => a.RecordTimeouts("normal"), StartToCloseOnly());
+            await Workflow.ExecuteActivityAsync(
+                (Activities a) => a.RecordTimeouts("normal-heartbeat"), LongHeartbeat());
+            await Workflow.SpeculativeAsync(async () =>
+            {
+                await Workflow.ExecuteActivityAsync(
+                    (Activities a) => a.RecordTimeouts("optimistic"), StartToCloseOnly());
+                await Workflow.ExecuteActivityAsync(
+                    (Activities a) => a.RecordTimeouts("optimistic-heartbeat"), LongHeartbeat());
+            });
         }
     }
 
@@ -453,6 +493,43 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    public async Task SpeculativeAsync_OptimisticActivityTimeouts_FilledInLikeServer()
+    {
+        await AssertOptimisticStartSupportedAsync();
+        var activities = new Activities();
+        await ExecuteWorkerAsync<TimeoutsWorkflow>(
+            async worker =>
+            {
+                var runTimeout = TimeSpan.FromMinutes(2);
+                var handle = await Client.StartWorkflowAsync(
+                    (TimeoutsWorkflow wf) => wf.RunAsync(),
+                    new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!)
+                    {
+                        RunTimeout = runTimeout,
+                    });
+                await handle.GetResultAsync();
+
+                // Schedule-to-close defaults to the run timeout, and heartbeat is capped at
+                // start-to-close. A zero heartbeat timeout surfaces as null.
+                var startToClose = TimeSpan.FromSeconds(30);
+                Assert.Equal(
+                    new ActivityTimeouts(true, runTimeout, startToClose, null),
+                    activities.Timeouts["optimistic"]);
+                Assert.Equal(
+                    new ActivityTimeouts(true, runTimeout, startToClose, startToClose),
+                    activities.Timeouts["optimistic-heartbeat"]);
+                // Server-dispatched tasks for the same options carry the same timeouts
+                Assert.Equal(
+                    activities.Timeouts["optimistic"] with { Optimistic = false },
+                    activities.Timeouts["normal"]);
+                Assert.Equal(
+                    activities.Timeouts["optimistic-heartbeat"] with { Optimistic = false },
+                    activities.Timeouts["normal-heartbeat"]);
+            },
+            activities);
+    }
+
+    [Fact]
     public async Task SpeculativeAsync_ActivityFailure_IsRetriedByServer()
     {
         await AssertOptimisticStartSupportedAsync();
@@ -604,6 +681,12 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             },
             client: env.Client);
     }
+
+    public record ActivityTimeouts(
+        bool Optimistic,
+        TimeSpan? ScheduleToClose,
+        TimeSpan? StartToClose,
+        TimeSpan? Heartbeat);
 
     private static ActivityOptions Options(string activityId) =>
         new() { ActivityId = activityId, StartToCloseTimeout = ActTimeout };
