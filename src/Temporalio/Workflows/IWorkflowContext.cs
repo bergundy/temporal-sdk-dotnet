@@ -195,6 +195,13 @@ namespace Temporalio.Workflows
         Task DelayWithOptionsAsync(DelayOptions options);
 
         /// <summary>
+        /// Backing call for <see cref="Workflow.SpeculativeAsync(Func{Task})" /> and overloads.
+        /// Must be called from the async method that awaits the block.
+        /// </summary>
+        /// <returns>Scope to dispose when the block exits.</returns>
+        IDisposable EnterSpeculativeBlock();
+
+        /// <summary>
         /// Backing call for
         /// <see cref="Workflow.ExecuteActivityAsync{TResult}(string, IReadOnlyCollection{object?}, ActivityOptions)" />.
         /// </summary>

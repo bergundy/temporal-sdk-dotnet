@@ -99,6 +99,8 @@ namespace Temporalio.Worker
         private uint nexusOperationCounter;
         private uint externalSignalsCounter;
         private uint externalCancelsCounter;
+        private int activeSpeculativeBlocks;
+        private bool speculativeBlockExited;
         private WorkflowQueryDefinition? dynamicQuery;
         private WorkflowSignalDefinition? dynamicSignal;
         private WorkflowUpdateDefinition? dynamicUpdate;
@@ -499,6 +501,18 @@ namespace Temporalio.Worker
             ContextFrozenChecked(() => outbound.Value.DelayAsync(new(options)));
 
         /// <inheritdoc/>
+        public IDisposable EnterSpeculativeBlock()
+        {
+            AssertNotReadOnly("start a speculative block");
+            activeSpeculativeBlocks++;
+            return SpeculativeScope.Enter(() =>
+            {
+                activeSpeculativeBlocks--;
+                speculativeBlockExited = true;
+            });
+        }
+
+        /// <inheritdoc/>
         public Task<TResult> ExecuteActivityAsync<TResult>(
             string activity, IReadOnlyCollection<object?> args, ActivityOptions options) =>
             ContextFrozenChecked(() => outbound.Value.ScheduleActivityAsync<TResult>(
@@ -748,6 +762,7 @@ namespace Temporalio.Worker
                 finishedNexusUpdates.Clear();
                 completion = new() { RunId = act.RunId, Successful = new() };
                 currentActivationException = null;
+                speculativeBlockExited = false;
                 ContinueAsNewSuggested = act.ContinueAsNewSuggested;
                 CurrentHistoryLength = checked((int)act.HistoryLength);
                 CurrentHistorySize = checked((int)act.HistorySizeBytes);
@@ -853,6 +868,8 @@ namespace Temporalio.Worker
 
                         completion.Successful.VersioningBehavior =
                             (Temporalio.Api.Enums.V1.VersioningBehavior)definitionOptions.VersioningBehavior;
+                        completion.Successful.SpeculativeBlockExited = speculativeBlockExited;
+                        completion.Successful.SpeculativeBlockActive = activeSpeculativeBlocks > 0;
                     }
                     finally
                     {
@@ -2367,6 +2384,7 @@ namespace Temporalio.Worker
                             {
                                 Seq = seq,
                                 StartToFireTimeout = Google.Protobuf.WellKnownTypes.Duration.FromTimeSpan(delay),
+                                Speculative = SpeculativeScope.ActiveInCurrentFlow,
                             },
                             UserMetadata = new()
                             {
@@ -2423,6 +2441,7 @@ namespace Temporalio.Worker
                 }
 
                 var markers = EventGroupAmbient.CaptureMarkers(input.Options.EventGroups);
+                var speculative = SpeculativeScope.ActiveInCurrentFlow;
                 return ExecuteActivityInternalAsync<TResult>(
                     payloadConverter: payloadConverter,
                     serializationContext,
@@ -2439,6 +2458,7 @@ namespace Temporalio.Worker
                             RetryPolicy = input.Options.RetryPolicy?.ToProto(),
                             CancellationType = (Bridge.Api.WorkflowCommands.ActivityCancellationType)input.Options.CancellationType,
                             DoNotEagerlyExecute = instance.disableEagerActivityExecution || input.Options.DisableEagerActivityExecution,
+                            Speculative = speculative,
                         };
                         if (input.Headers is IDictionary<string, Payload> headers)
                         {
@@ -2489,6 +2509,15 @@ namespace Temporalio.Worker
             public override Task<TResult> ScheduleLocalActivityAsync<TResult>(
                 ScheduleLocalActivityInput input)
             {
+                if (SpeculativeScope.ActiveInCurrentFlow)
+                {
+                    // Set as the activation exception too, so the task fails even if workflow
+                    // code catches this.
+                    var exc = new InvalidOperationException(
+                        $"Cannot schedule local activity {input.Activity} inside a speculative block");
+                    instance.SetCurrentActivationException(exc);
+                    throw exc;
+                }
                 if (input.Options.StartToCloseTimeout == null &&
                     input.Options.ScheduleToCloseTimeout == null)
                 {

@@ -1226,6 +1226,70 @@ namespace Temporalio.Workflows
         }
 
         /// <summary>
+        /// Run the given function as a speculative block. Activities and timers started inside the
+        /// block may start on this worker right away, before the server knows about them, instead
+        /// of waiting for a round trip to the server.
+        /// </summary>
+        /// <param name="function">The block to run.</param>
+        /// <returns>A task that completes when the function's task completes.</returns>
+        /// <remarks>
+        /// <para>
+        /// Commands issued while the block is active are marked speculative: activities from
+        /// <see cref="ExecuteActivityAsync(string, IReadOnlyCollection{object?}, ActivityOptions)" />
+        /// and overloads, and timers from <see cref="DelayAsync(TimeSpan, CancellationToken?)" />,
+        /// <see cref="DelayWithOptionsAsync(DelayOptions)" /> and timeouts of
+        /// <see cref="WaitConditionAsync(Func{bool}, TimeSpan, CancellationToken?)" />. Whether a
+        /// command actually starts optimistically is up to the worker and the server (for example
+        /// the activity must be on this workflow's task queue, a slot must be free, and the
+        /// namespace must support optimistic start). Workflow code behaves the same either way,
+        /// and history holds ordinary activity and timer events.
+        /// </para>
+        /// <para>
+        /// Tasks started inside the block, for example with
+        /// <see cref="RunTaskAsync(Func{Task}, CancellationToken?)" />, are covered too. Once the
+        /// function's task completes, the block exits and work it started that is still running
+        /// issues normal commands. Exiting does not wait for anything, including a server round
+        /// trip.
+        /// </para>
+        /// <para>
+        /// Progress inside the block is not durable until the worker next reports to the server.
+        /// If the worker crashes, the work runs again on replay without increasing the activity
+        /// attempt, as with local activities. Signals, updates and cancellation that arrive while
+        /// optimistic work is in progress are delivered at that next report, which happens at most
+        /// about 80% of the workflow task timeout later.
+        /// </para>
+        /// <para>
+        /// Scheduling a local activity while a speculative block is active fails the workflow task.
+        /// Optimistically started activities cannot complete asynchronously: such an attempt fails
+        /// and is retried according to the retry policy.
+        /// </para>
+        /// <para>WARNING: Speculative blocks are experimental.</para>
+        /// </remarks>
+        public static async Task SpeculativeAsync(Func<Task> function)
+        {
+            using (Context.EnterSpeculativeBlock())
+            {
+                await function().ConfigureAwait(true);
+            }
+        }
+
+        /// <summary>
+        /// Run the given function as a speculative block and return its result. See
+        /// <see cref="SpeculativeAsync(Func{Task})" /> for details.
+        /// </summary>
+        /// <typeparam name="TResult">The type of the result returned by the function.</typeparam>
+        /// <param name="function">The block to run.</param>
+        /// <returns>The function's result once its task completes.</returns>
+        /// <remarks>WARNING: Speculative blocks are experimental.</remarks>
+        public static async Task<TResult> SpeculativeAsync<TResult>(Func<Task<TResult>> function)
+        {
+            using (Context.EnterSpeculativeBlock())
+            {
+                return await function().ConfigureAwait(true);
+            }
+        }
+
+        /// <summary>
         /// Start a child workflow via lambda invoking the run method.
         /// </summary>
         /// <typeparam name="TWorkflow">Workflow class type.</typeparam>
