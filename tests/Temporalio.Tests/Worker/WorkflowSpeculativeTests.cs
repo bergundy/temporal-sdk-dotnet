@@ -36,7 +36,7 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     {
         public ConcurrentQueue<(int Attempt, bool Optimistic)> Attempts { get; } = new();
 
-        public bool SawCancel { get; private set; }
+        public ConcurrentQueue<(string ActivityId, ActivityCancelReason Reason)> Cancels { get; } = new();
 
         public ConcurrentDictionary<string, ActivityTimeouts> Timeouts { get; } = new();
 
@@ -92,9 +92,36 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             }
             catch (OperationCanceledException)
             {
-                SawCancel = true;
+                RecordCancel();
                 throw;
             }
+        }
+
+        [Activity]
+        public async Task<string> HangOnFirstAttemptAsync()
+        {
+            var info = ActivityExecutionContext.Current.Info;
+            if (info.Attempt > 1)
+            {
+                return $"attempt {info.Attempt}";
+            }
+            try
+            {
+                await Task.Delay(Timeout.Infinite, ActivityExecutionContext.Current.CancellationToken);
+                return "unreachable";
+            }
+            catch (OperationCanceledException)
+            {
+                RecordCancel();
+                throw;
+            }
+        }
+
+        private void RecordCancel()
+        {
+            var context = ActivityExecutionContext.Current;
+            Cancels.Enqueue((context.Info.ActivityId, context.CancelReason));
+            Gate(context.Info.WorkflowId!, $"{context.Info.ActivityId}-cancelled").TrySetResult();
         }
     }
 
@@ -245,6 +272,136 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             {
                 return "cancelled";
             }
+        });
+    }
+
+    [Workflow]
+    public class CancelActivityAndTimerWorkflow
+    {
+        [WorkflowRun]
+        public Task<string[]> RunAsync() => Workflow.SpeculativeAsync(async () =>
+        {
+            using var cancelSource = CancellationTokenSource.CreateLinkedTokenSource(
+                Workflow.CancellationToken);
+            var act = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.WaitForCancelAsync(),
+                new()
+                {
+                    ActivityId = "act",
+                    StartToCloseTimeout = ActTimeout,
+                    HeartbeatTimeout = TimeSpan.FromSeconds(5),
+                    CancellationToken = cancelSource.Token,
+                    CancellationType = ActivityCancellationType.WaitCancellationCompleted,
+                });
+            var timer = Workflow.DelayAsync(TimeSpan.FromHours(1), cancelSource.Token);
+            await Workflow.DelayAsync(TimeSpan.FromMilliseconds(300));
+            cancelSource.Cancel();
+            return new[] { await OutcomeAsync(act), await OutcomeAsync(timer) };
+        });
+    }
+
+    [Workflow]
+    public class ScheduleAndCancelWorkflow
+    {
+        [WorkflowRun]
+        public Task<string[]> RunAsync() => Workflow.SpeculativeAsync(async () =>
+        {
+            var before = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.Echo("before"), Options("before"));
+            var timerBefore = Workflow.DelayAsync(TimeSpan.FromMilliseconds(50));
+            using var cancelSource = new CancellationTokenSource();
+            var options = Options("cancelled");
+            options.CancellationToken = cancelSource.Token;
+            var cancelled = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.Echo("cancelled"), options);
+            // The command and its cancel go out in the same activation
+            cancelSource.Cancel();
+            // Never even scheduled
+            var alreadyCancelled = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.Echo("already-cancelled"), options);
+            var after = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.Echo("after"), Options("after"));
+            var timerAfter = Workflow.DelayAsync(TimeSpan.FromMilliseconds(100));
+            var results = new[]
+            {
+                await OutcomeAsync(cancelled),
+                await OutcomeAsync(alreadyCancelled),
+                await before,
+                await after,
+            };
+            await Workflow.WhenAllAsync(timerBefore, timerAfter);
+            return results;
+        });
+    }
+
+    [Workflow]
+    public class TimerCancelRaceWorkflow
+    {
+        [WorkflowRun]
+        public Task<string> RunAsync() => Workflow.SpeculativeAsync(async () =>
+        {
+            using var cancel1 = new CancellationTokenSource();
+            using var cancel2 = new CancellationTokenSource();
+            var timer1 = Workflow.DelayAsync(TimeSpan.FromMilliseconds(300), cancel1.Token);
+            var timer2 = Workflow.DelayAsync(TimeSpan.FromMilliseconds(300), cancel2.Token);
+            // Both fire together, so the other one's firing may already be known to Core
+            var first = await Workflow.WhenAnyAsync(timer1, timer2);
+            (first == timer1 ? cancel2 : cancel1).Cancel();
+            return first == timer1 ? "1" : "2";
+        });
+    }
+
+    [Workflow]
+    public class CloseWithRunningActivityWorkflow
+    {
+        [WorkflowRun]
+        public Task<string> RunAsync() => Workflow.SpeculativeAsync(async () =>
+        {
+            _ = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.WaitForCancelAsync(),
+                new()
+                {
+                    ActivityId = "act",
+                    StartToCloseTimeout = ActTimeout,
+                    HeartbeatTimeout = TimeSpan.FromSeconds(5),
+                });
+            await Workflow.DelayAsync(TimeSpan.FromMilliseconds(200));
+            return "done";
+        });
+    }
+
+    [Workflow]
+    public class ServerTimeoutWorkflow
+    {
+        [WorkflowRun]
+        public Task<string[]> RunAsync() => Workflow.SpeculativeAsync(async () =>
+        {
+            static ActivityOptions TimeoutOptions(string activityId, int maximumAttempts) => new()
+            {
+                ActivityId = activityId,
+                // The window ends at this deadline, so the activity is handed off as it times out
+                StartToCloseTimeout = TimeSpan.FromSeconds(2),
+                RetryPolicy = new()
+                {
+                    InitialInterval = TimeSpan.FromMilliseconds(100),
+                    MaximumAttempts = maximumAttempts,
+                },
+            };
+            var retried = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.HangOnFirstAttemptAsync(), TimeoutOptions("retried", 2));
+            var failed = Workflow.ExecuteActivityAsync(
+                (Activities a) => a.HangOnFirstAttemptAsync(), TimeoutOptions("failed", 1));
+            string failedOutcome;
+            try
+            {
+                failedOutcome = await failed;
+            }
+            catch (ActivityFailureException e) when (
+                e.InnerException is TimeoutFailureException { TimeoutType: TimeoutType.StartToClose })
+            {
+                failedOutcome = "timed out";
+            }
+            return new[] { await retried, failedOutcome };
         });
     }
 
@@ -667,7 +824,8 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                     (CancelWorkflow wf) => wf.RunAsync(),
                     new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
                 Assert.Equal("cancelled", await handle.GetResultAsync());
-                Assert.True(activities.SawCancel);
+                Assert.Equal(
+                    new[] { ("act", ActivityCancelReason.CancelRequested) }, activities.Cancels);
 
                 var described = await AssertHistoryAsync(
                     handle,
@@ -690,6 +848,204 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             // Without optimistic start the cancel arrives on a heartbeat response. By default
             // heartbeats go out at 80% of the heartbeat timeout, which a loaded machine can miss.
             options => options.MaxHeartbeatThrottleInterval = TimeSpan.FromMilliseconds(100));
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_CancelActivityAndTimerTogether_BothCancelled()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        var activities = new Activities();
+        await ExecuteWorkerAsync<CancelActivityAndTimerWorkflow>(
+            async worker =>
+            {
+                var handle = await Client.StartWorkflowAsync(
+                    (CancelActivityAndTimerWorkflow wf) => wf.RunAsync(),
+                    new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+                Assert.Equal(new[] { "cancelled", "cancelled" }, await handle.GetResultAsync());
+                Assert.Equal(
+                    new[] { ("act", ActivityCancelReason.CancelRequested) }, activities.Cancels);
+
+                var described = await AssertHistoryAsync(
+                    handle,
+                    supported,
+                    new[]
+                    {
+                        "WorkflowTaskCompleted",
+                        "ActivityTaskScheduled act optimistic",
+                        "TimerStarted 1 optimistic",
+                        "TimerStarted 2 optimistic",
+                        "TimerFired 2 optimistic",
+                        // The token's callbacks decide the order of these two
+                        "ActivityTaskCancelRequested",
+                        "TimerCanceled 1",
+                        "ActivityTaskStarted 5 optimistic",
+                        "ActivityTaskCanceled 5 optimistic",
+                        "WorkflowExecutionCompleted",
+                    },
+                    (described, expected) =>
+                    {
+                        var actual = described.Skip(3).ToList();
+                        Assert.Equal(expected.Take(5), actual.Take(5));
+                        Assert.Equal(expected.Skip(5).Take(2), actual.Skip(5).Take(2).OrderBy(d => d));
+                        Assert.Equal(expected.Skip(7), actual.Skip(7));
+                    });
+                Assert.Contains("ActivityTaskCanceled 5", described.Select(d => d.Replace(" optimistic", string.Empty)));
+                Assert.Contains("TimerCanceled 1", described);
+                await AssertReplaySucceedsAsync<CancelActivityAndTimerWorkflow>(handle);
+            },
+            activities,
+            options => options.MaxHeartbeatThrottleInterval = TimeSpan.FromMilliseconds(100));
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_ScheduleAndCancelInSameActivation_DropsActivity()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        await ExecuteWorkerAsync<ScheduleAndCancelWorkflow>(async worker =>
+        {
+            var handle = await Client.StartWorkflowAsync(
+                (ScheduleAndCancelWorkflow wf) => wf.RunAsync(),
+                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+            Assert.Equal(
+                new[] { "cancelled", "cancelled", "before", "after" },
+                await handle.GetResultAsync());
+
+            var described = await AssertHistoryAsync(
+                handle,
+                supported,
+                new[]
+                {
+                    "WorkflowTaskCompleted",
+                    "ActivityTaskScheduled before optimistic",
+                    "TimerStarted 1 optimistic",
+                    "ActivityTaskScheduled after optimistic",
+                    "TimerStarted 2 optimistic",
+                },
+                (described, expected) =>
+                {
+                    // The commands around the dropped one keep the event IDs Core predicted
+                    Assert.Equal(expected, described.Skip(3).Take(5));
+                    Assert.Equal(
+                        new[]
+                        {
+                            "ActivityTaskCompleted 5 optimistic",
+                            "ActivityTaskCompleted 7 optimistic",
+                            "TimerFired 1 optimistic",
+                            "TimerFired 2 optimistic",
+                        },
+                        described.Where(d => d.StartsWith("ActivityTaskCompleted", StringComparison.Ordinal) ||
+                            d.StartsWith("TimerFired", StringComparison.Ordinal)).OrderBy(d => d));
+                    Assert.Equal("WorkflowExecutionCompleted", described[^1]);
+                });
+            // The cancelled activities never reach the server
+            Assert.DoesNotContain(described, d => d.Contains("cancelled", StringComparison.Ordinal));
+            Assert.DoesNotContain("ActivityTaskCancelRequested", described);
+            await AssertReplaySucceedsAsync<ScheduleAndCancelWorkflow>(handle);
+        });
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_TimerCancelRacingFiring_NeverRecordsCancelledFiring()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        await ExecuteWorkerAsync<TimerCancelRaceWorkflow>(async worker =>
+        {
+            var handle = await Client.StartWorkflowAsync(
+                (TimerCancelRaceWorkflow wf) => wf.RunAsync(),
+                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+            var fired = await handle.GetResultAsync();
+            Assert.Contains(fired, new[] { "1", "2" });
+            var cancelled = fired == "1" ? "2" : "1";
+            await AssertHistoryAsync(
+                handle,
+                supported,
+                new[]
+                {
+                    "WorkflowTaskCompleted",
+                    "TimerStarted 1 optimistic",
+                    "TimerStarted 2 optimistic",
+                    $"TimerFired {fired} optimistic",
+                    $"TimerCanceled {cancelled}",
+                    "WorkflowExecutionCompleted",
+                });
+            await AssertReplaySucceedsAsync<TimerCancelRaceWorkflow>(handle);
+        });
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_WorkflowClosesWithRunningActivity_CancelsActivity()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        await ExecuteWorkerAsync<CloseWithRunningActivityWorkflow>(
+            async worker =>
+            {
+                var handle = await Client.StartWorkflowAsync(
+                    (CloseWithRunningActivityWorkflow wf) => wf.RunAsync(),
+                    new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+                Assert.Equal("done", await handle.GetResultAsync());
+                // Nothing can observe the activity any more, so its execution is cancelled
+                await Gate(handle.Id, "act-cancelled").Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+                await AssertHistoryAsync(
+                    handle,
+                    supported,
+                    new[]
+                    {
+                        "WorkflowTaskCompleted",
+                        "ActivityTaskScheduled act optimistic",
+                        "TimerStarted 1 optimistic",
+                        "TimerFired 1 optimistic",
+                        "WorkflowExecutionCompleted",
+                    });
+                await AssertReplaySucceedsAsync<CloseWithRunningActivityWorkflow>(handle);
+            },
+            configure: options => options.MaxHeartbeatThrottleInterval = TimeSpan.FromMilliseconds(100));
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_HandedOffActivityTimesOut_RetriesOrFailsLikeNormalActivity()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        var activities = new Activities();
+        await ExecuteWorkerAsync<ServerTimeoutWorkflow>(
+            async worker =>
+            {
+                var handle = await Client.StartWorkflowAsync(
+                    (ServerTimeoutWorkflow wf) => wf.RunAsync(),
+                    new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+                Assert.Equal(new[] { "attempt 2", "timed out" }, await handle.GetResultAsync());
+                // The first attempts' executions are cancelled by Core's local timeouts, which
+                // wait 5s past the deadline so the server times them out first
+                await Task.WhenAll(
+                    Gate(handle.Id, "retried-cancelled").Task,
+                    Gate(handle.Id, "failed-cancelled").Task).WaitAsync(TimeSpan.FromSeconds(30));
+                Assert.Equal(
+                    new[] { ("failed", ActivityCancelReason.Timeout), ("retried", ActivityCancelReason.Timeout) },
+                    activities.Cancels.OrderBy(c => c.ActivityId));
+
+                var events = await FetchEventsAsync(handle);
+                AssertNoOptimisticFlagsUnlessSupported(events, supported);
+                var scheduled = events.Where(e => e.EventType == EventType.ActivityTaskScheduled).ToList();
+                Assert.Equal(2, scheduled.Count);
+                Assert.All(scheduled, e => Assert.Equal(
+                    supported, e.ActivityTaskScheduledEventAttributes.OptimisticStart != null));
+                var retriedScheduledId = scheduled.Single(
+                    e => e.ActivityTaskScheduledEventAttributes.ActivityId == "retried").EventId;
+                var retriedStarted = events.Single(e =>
+                    e.ActivityTaskStartedEventAttributes?.ScheduledEventId == retriedScheduledId)
+                    .ActivityTaskStartedEventAttributes;
+                Assert.Equal(2, retriedStarted.Attempt);
+                Assert.Equal(
+                    TimeoutType.StartToClose,
+                    retriedStarted.LastFailure.TimeoutFailureInfo.TimeoutType);
+                var timedOut = Assert.Single(
+                    events, e => e.EventType == EventType.ActivityTaskTimedOut)
+                    .ActivityTaskTimedOutEventAttributes;
+                Assert.Equal(
+                    TimeoutType.StartToClose, timedOut.Failure.TimeoutFailureInfo.TimeoutType);
+                await AssertReplaySucceedsAsync<ServerTimeoutWorkflow>(handle);
+            },
+            activities);
     }
 
     [Fact]
@@ -716,6 +1072,19 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
         TimeSpan? ScheduleToClose,
         TimeSpan? StartToClose,
         TimeSpan? Heartbeat);
+
+    private static async Task<string> OutcomeAsync(Task task)
+    {
+        try
+        {
+            await task;
+            return "completed";
+        }
+        catch (Exception e) when (TemporalException.IsCanceledException(e))
+        {
+            return "cancelled";
+        }
+    }
 
     private static ActivityOptions Options(string activityId) =>
         new() { ActivityId = activityId, StartToCloseTimeout = ActTimeout };
@@ -748,6 +1117,8 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             HistoryEvent.AttributesOneofCase.TimerStartedEventAttributes =>
                 $"{e.EventType} {e.TimerStartedEventAttributes.TimerId}" +
                 Flag(e.TimerStartedEventAttributes.OptimisticStart != null),
+            HistoryEvent.AttributesOneofCase.TimerCanceledEventAttributes =>
+                $"{e.EventType} {e.TimerCanceledEventAttributes.TimerId}",
             HistoryEvent.AttributesOneofCase.TimerFiredEventAttributes =>
                 $"{e.EventType} {e.TimerFiredEventAttributes.TimerId}" +
                 Flag(e.TimerFiredEventAttributes.OptimisticResolution != null),
