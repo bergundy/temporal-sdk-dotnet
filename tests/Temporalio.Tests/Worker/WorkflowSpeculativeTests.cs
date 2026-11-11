@@ -16,9 +16,9 @@ using Xunit;
 using Xunit.Abstractions;
 
 /// <summary>
-/// End-to-end tests for speculative blocks. Apart from
-/// <see cref="SpeculativeAsync_NoCapability_RunsNormally" />, these need a server with the
-/// optimistic start namespace capability.
+/// End-to-end tests for speculative blocks. Every test runs against servers with and without the
+/// optimistic start namespace capability. Without it nothing starts optimistically, so workflows
+/// must behave the same while history stays free of optimistic flags.
 /// </summary>
 public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
 {
@@ -79,9 +79,16 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
         [Activity]
         public async Task WaitForCancelAsync()
         {
+            // Activities the server dispatched only learn about cancellation through heartbeats
             try
             {
-                await Task.Delay(Timeout.Infinite, ActivityExecutionContext.Current.CancellationToken);
+                while (true)
+                {
+                    ActivityExecutionContext.Current.Heartbeat();
+                    await Task.Delay(
+                        TimeSpan.FromMilliseconds(50),
+                        ActivityExecutionContext.Current.CancellationToken);
+                }
             }
             catch (OperationCanceledException)
             {
@@ -223,6 +230,7 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                 {
                     ActivityId = "act",
                     StartToCloseTimeout = ActTimeout,
+                    HeartbeatTimeout = TimeSpan.FromSeconds(5),
                     CancellationToken = cancelSource.Token,
                     CancellationType = ActivityCancellationType.WaitCancellationCompleted,
                 });
@@ -325,7 +333,7 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     [Fact]
     public async Task SpeculativeAsync_DesignExample_KeepsObservedOrderAndHandsOffLongActivity()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         await ExecuteWorkerAsync<ExampleWorkflow>(async worker =>
         {
             var handle = await Client.StartWorkflowAsync(
@@ -336,7 +344,8 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                     TaskTimeout = TimeSpan.FromSeconds(2),
                 });
 
-            // act3 is still running when the window ends, and must reach the server as pending
+            // With optimistic start, act3 is still running when the window ends, and must reach
+            // the server as pending
             await Gate(handle.Id, "act3-started").Task.WaitAsync(TimeSpan.FromSeconds(10));
             await AssertMore.EventuallyAsync(async () =>
             {
@@ -347,9 +356,9 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             Gate(handle.Id, "act3-release").SetResult();
             Assert.Equal(new[] { "act2", "act1", "act3" }, await handle.GetResultAsync());
 
-            var events = await FetchEventsAsync(handle);
-            var described = events.Select(Describe).ToList();
-            Assert.Equal(
+            var described = await AssertHistoryAsync(
+                handle,
+                supported,
                 new[]
                 {
                     "WorkflowTaskCompleted",
@@ -363,9 +372,12 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                     "TimerFired 1 optimistic",
                     "ActivityTaskScheduled act3 optimistic",
                 },
-                described.Skip(3).Take(10));
-            Assert.Contains("ActivityTaskStarted 13", described);
-            Assert.Contains("ActivityTaskCompleted 13", described);
+                (described, expected) =>
+                {
+                    Assert.Equal(expected, described.Skip(3).Take(10));
+                    Assert.Contains("ActivityTaskStarted 13", described);
+                    Assert.Contains("ActivityTaskCompleted 13", described);
+                });
             Assert.DoesNotContain("WorkflowTaskTimedOut", described);
             await AssertReplaySucceedsAsync<ExampleWorkflow>(handle);
         });
@@ -374,7 +386,7 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     [Fact]
     public async Task SpeculativeAsync_Delay_AdvancesWorkflowTime()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         await ExecuteWorkerAsync<TimeWorkflow>(async worker =>
         {
             var handle = await Client.StartWorkflowAsync(
@@ -383,22 +395,26 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
             var elapsedMs = await handle.GetResultAsync();
             Assert.True(elapsedMs >= 300, $"Workflow time only moved {elapsedMs}ms");
 
-            var events = await FetchEventsAsync(handle);
-            Assert.Equal(
+            await AssertHistoryAsync(
+                handle,
+                supported,
                 new[]
                 {
                     "WorkflowTaskCompleted",
                     "TimerStarted 1 optimistic",
                     "TimerFired 1 optimistic",
                     "WorkflowExecutionCompleted",
-                },
-                events.Skip(3).Select(Describe));
-            // Workflow time after the delay is what the server recorded, so replay matches it
-            var taskStarted = events.Single(e => e.EventType == EventType.WorkflowTaskStarted);
-            var fired = events.Single(e => e.EventType == EventType.TimerFired);
-            var recordedMs = (fired.TimerFiredEventAttributes.OptimisticResolution.WorkflowTime.ToDateTime() -
-                taskStarted.EventTime.ToDateTime()).TotalMilliseconds;
-            Assert.Equal(recordedMs, elapsedMs, 3);
+                });
+            if (supported)
+            {
+                // Workflow time after the delay is what the server recorded, so replay matches it
+                var events = await FetchEventsAsync(handle);
+                var taskStarted = events.Single(e => e.EventType == EventType.WorkflowTaskStarted);
+                var fired = events.Single(e => e.EventType == EventType.TimerFired);
+                var recordedMs = (fired.TimerFiredEventAttributes.OptimisticResolution.WorkflowTime.ToDateTime() -
+                    taskStarted.EventTime.ToDateTime()).TotalMilliseconds;
+                Assert.Equal(recordedMs, elapsedMs, 3);
+            }
             await AssertReplaySucceedsAsync<TimeWorkflow>(handle);
         });
     }
@@ -406,15 +422,16 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     [Fact]
     public async Task SpeculativeAsync_ActivityAndTimer_RunInOneWorkflowTask()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         await ExecuteWorkerAsync<ActivityAndTimerWorkflow>(async worker =>
         {
             var handle = await Client.StartWorkflowAsync(
                 (ActivityAndTimerWorkflow wf) => wf.RunAsync(),
                 new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
             Assert.Equal("first second", await handle.GetResultAsync());
-            var events = await FetchEventsAsync(handle);
-            Assert.Equal(
+            await AssertHistoryAsync(
+                handle,
+                supported,
                 new[]
                 {
                     "WorkflowTaskCompleted",
@@ -427,75 +444,31 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                     "ActivityTaskStarted 10 optimistic",
                     "ActivityTaskCompleted 10 optimistic",
                     "WorkflowExecutionCompleted",
-                },
-                events.Skip(3).Select(Describe));
-            await AssertReplaySucceedsAsync<ActivityAndTimerWorkflow>(handle);
-        });
-    }
-
-    [Fact]
-    public async Task SpeculativeAsync_SequentialBlocks_ShareOneWindow()
-    {
-        await AssertOptimisticStartSupportedAsync();
-        await ExecuteWorkerAsync<SequentialBlocksWorkflow>(async worker =>
-        {
-            var handle = await Client.StartWorkflowAsync(
-                (SequentialBlocksWorkflow wf) => wf.RunAsync(),
-                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
-            Assert.Equal("a b c", await handle.GetResultAsync());
-            // Each block exits in the activation that enters the next one, so the window goes on
-            Assert.Equal(
-                new[]
-                {
-                    "WorkflowTaskCompleted",
-                    "ActivityTaskScheduled a optimistic",
-                    "ActivityTaskStarted 5 optimistic",
-                    "ActivityTaskCompleted 5 optimistic",
-                    "ActivityTaskScheduled b optimistic",
-                    "ActivityTaskStarted 8 optimistic",
-                    "ActivityTaskCompleted 8 optimistic",
-                    "ActivityTaskScheduled c optimistic",
-                    "ActivityTaskStarted 11 optimistic",
-                    "ActivityTaskCompleted 11 optimistic",
-                    "WorkflowExecutionCompleted",
-                },
-                (await FetchEventsAsync(handle)).Skip(3).Select(Describe));
-            await AssertReplaySucceedsAsync<SequentialBlocksWorkflow>(handle);
-        });
-    }
-
-    [Fact]
-    public async Task SpeculativeAsync_BlockExit_HandsOffRunningActivity()
-    {
-        await AssertOptimisticStartSupportedAsync();
-        await ExecuteWorkerAsync<ExitWithRunningActivityWorkflow>(async worker =>
-        {
-            var handle = await Client.StartWorkflowAsync(
-                (ExitWithRunningActivityWorkflow wf) => wf.RunAsync(),
-                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!)
-                {
-                    // Long enough that only the block exit can end the window during the test
-                    TaskTimeout = TimeSpan.FromMinutes(1),
                 });
-            await Gate(handle.Id, "act-started").Task.WaitAsync(TimeSpan.FromSeconds(10));
-            await AssertMore.EventuallyAsync(async () =>
+            if (!supported)
             {
-                var desc = await handle.DescribeAsync();
-                Assert.Equal("act", Assert.Single(desc.RawDescription.PendingActivities).ActivityId);
-            });
-            Gate(handle.Id, "act-release").SetResult();
-            Assert.Equal("act", await handle.GetResultAsync());
-            var described = (await FetchEventsAsync(handle)).Select(Describe).ToList();
-            Assert.Equal("ActivityTaskScheduled act optimistic", described[4]);
-            Assert.Contains("ActivityTaskCompleted 5", described);
-            await AssertReplaySucceedsAsync<ExitWithRunningActivityWorkflow>(handle);
+                // Each command is a round trip to the server
+                var events = await FetchEventsAsync(handle);
+                Assert.Equal(
+                    new[]
+                    {
+                        EventType.ActivityTaskScheduled,
+                        EventType.TimerStarted,
+                        EventType.ActivityTaskScheduled,
+                    },
+                    events.Select(e => e.EventType).Where(t =>
+                        t is EventType.ActivityTaskScheduled or EventType.TimerStarted));
+                Assert.Equal(
+                    4, events.Count(e => e.EventType == EventType.WorkflowTaskCompleted));
+            }
+            await AssertReplaySucceedsAsync<ActivityAndTimerWorkflow>(handle);
         });
     }
 
     [Fact]
     public async Task SpeculativeAsync_OptimisticActivityTimeouts_FilledInLikeServer()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         var activities = new Activities();
         await ExecuteWorkerAsync<TimeoutsWorkflow>(
             async worker =>
@@ -513,10 +486,10 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                 // start-to-close. A zero heartbeat timeout surfaces as null.
                 var startToClose = TimeSpan.FromSeconds(30);
                 Assert.Equal(
-                    new ActivityTimeouts(true, runTimeout, startToClose, null),
+                    new ActivityTimeouts(supported, runTimeout, startToClose, null),
                     activities.Timeouts["optimistic"]);
                 Assert.Equal(
-                    new ActivityTimeouts(true, runTimeout, startToClose, startToClose),
+                    new ActivityTimeouts(supported, runTimeout, startToClose, startToClose),
                     activities.Timeouts["optimistic-heartbeat"]);
                 // Server-dispatched tasks for the same options carry the same timeouts
                 Assert.Equal(
@@ -530,9 +503,75 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     }
 
     [Fact]
+    public async Task SpeculativeAsync_SequentialBlocks_ShareOneWindow()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        await ExecuteWorkerAsync<SequentialBlocksWorkflow>(async worker =>
+        {
+            var handle = await Client.StartWorkflowAsync(
+                (SequentialBlocksWorkflow wf) => wf.RunAsync(),
+                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
+            Assert.Equal("a b c", await handle.GetResultAsync());
+            // Each block exits in the activation that enters the next one, so the window goes on
+            await AssertHistoryAsync(
+                handle,
+                supported,
+                new[]
+                {
+                    "WorkflowTaskCompleted",
+                    "ActivityTaskScheduled a optimistic",
+                    "ActivityTaskStarted 5 optimistic",
+                    "ActivityTaskCompleted 5 optimistic",
+                    "ActivityTaskScheduled b optimistic",
+                    "ActivityTaskStarted 8 optimistic",
+                    "ActivityTaskCompleted 8 optimistic",
+                    "ActivityTaskScheduled c optimistic",
+                    "ActivityTaskStarted 11 optimistic",
+                    "ActivityTaskCompleted 11 optimistic",
+                    "WorkflowExecutionCompleted",
+                });
+            await AssertReplaySucceedsAsync<SequentialBlocksWorkflow>(handle);
+        });
+    }
+
+    [Fact]
+    public async Task SpeculativeAsync_BlockExit_HandsOffRunningActivity()
+    {
+        var supported = await OptimisticStartSupportedAsync();
+        await ExecuteWorkerAsync<ExitWithRunningActivityWorkflow>(async worker =>
+        {
+            var handle = await Client.StartWorkflowAsync(
+                (ExitWithRunningActivityWorkflow wf) => wf.RunAsync(),
+                new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!)
+                {
+                    // Long enough that only the block exit can end the window during the test
+                    TaskTimeout = TimeSpan.FromMinutes(1),
+                });
+            await Gate(handle.Id, "act-started").Task.WaitAsync(TimeSpan.FromSeconds(10));
+            await AssertMore.EventuallyAsync(async () =>
+            {
+                var desc = await handle.DescribeAsync();
+                Assert.Equal("act", Assert.Single(desc.RawDescription.PendingActivities).ActivityId);
+            });
+            Gate(handle.Id, "act-release").SetResult();
+            Assert.Equal("act", await handle.GetResultAsync());
+            await AssertHistoryAsync(
+                handle,
+                supported,
+                new[] { "ActivityTaskScheduled act optimistic", "ActivityTaskCompleted 5" },
+                (described, expected) =>
+                {
+                    Assert.Equal(expected[0], described[4]);
+                    Assert.Contains(expected[1], described);
+                });
+            await AssertReplaySucceedsAsync<ExitWithRunningActivityWorkflow>(handle);
+        });
+    }
+
+    [Fact]
     public async Task SpeculativeAsync_ActivityFailure_IsRetriedByServer()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         var activities = new Activities();
         await ExecuteWorkerAsync<RetryWorkflow>(
             async worker =>
@@ -541,13 +580,15 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                     (RetryWorkflow wf) => wf.RunAsync(),
                     new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
                 Assert.Equal("done", await handle.GetResultAsync());
-                // The retry is dispatched by the server, so it is not optimistic
-                Assert.Equal(new[] { (1, true), (2, false) }, activities.Attempts);
+                // The retry is dispatched by the server, so it is never optimistic
+                Assert.Equal(new[] { (1, supported), (2, false) }, activities.Attempts);
 
                 var events = await FetchEventsAsync(handle);
+                AssertNoOptimisticFlagsUnlessSupported(events, supported);
                 var scheduled = Assert.Single(
                     events, e => e.EventType == EventType.ActivityTaskScheduled);
-                Assert.NotNull(scheduled.ActivityTaskScheduledEventAttributes.OptimisticStart);
+                Assert.Equal(
+                    supported, scheduled.ActivityTaskScheduledEventAttributes.OptimisticStart != null);
                 var started = Assert.Single(
                     events, e => e.EventType == EventType.ActivityTaskStarted)
                     .ActivityTaskStartedEventAttributes;
@@ -562,23 +603,40 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     [Fact]
     public async Task SpeculativeAsync_SignalDuringWindow_DeliveredAfterCheckpoint()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         await ExecuteWorkerAsync<SignalWorkflow>(async worker =>
         {
             var handle = await Client.StartWorkflowAsync(
                 (SignalWorkflow wf) => wf.RunAsync(),
                 new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
-            // The optimistic activity keeps the window open while the signal arrives
+            // With optimistic start, the activity keeps the window open while the signal arrives
             await Gate(handle.Id, "act-started").Task.WaitAsync(TimeSpan.FromSeconds(10));
             await handle.SignalAsync(wf => wf.SignalAsync());
+            if (!supported)
+            {
+                // Without it, the signal gets a workflow task of its own while the activity runs
+                await AssertMore.EventuallyAsync(async () =>
+                {
+                    var described = (await FetchEventsAsync(handle)).Select(Describe).ToList();
+                    Assert.Contains("WorkflowExecutionSignaled", described);
+                    Assert.Equal("WorkflowTaskCompleted", described[^1]);
+                });
+            }
             Gate(handle.Id, "act-release").SetResult();
-            Assert.False(await handle.GetResultAsync());
+            // Whether the workflow saw the signal before the activity result
+            Assert.Equal(!supported, await handle.GetResultAsync());
 
-            var described = (await FetchEventsAsync(handle)).Select(Describe).ToList();
-            var completed = described.IndexOf("ActivityTaskCompleted 5 optimistic");
-            var signaled = described.IndexOf("WorkflowExecutionSignaled");
-            Assert.True(completed >= 0, string.Join("\n", described));
-            Assert.True(signaled > completed, string.Join("\n", described));
+            await AssertHistoryAsync(
+                handle,
+                supported,
+                new[] { "ActivityTaskCompleted 5 optimistic", "WorkflowExecutionSignaled" },
+                (described, expected) =>
+                {
+                    var completed = described.IndexOf(expected[0]);
+                    var signaled = described.IndexOf(expected[1]);
+                    Assert.True(completed >= 0, string.Join("\n", described));
+                    Assert.True(signaled > completed, string.Join("\n", described));
+                });
             await AssertReplaySucceedsAsync<SignalWorkflow>(handle);
         });
     }
@@ -600,7 +658,7 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
     [Fact]
     public async Task SpeculativeAsync_CancelOptimisticActivity_ResolvesCanceled()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         var activities = new Activities();
         await ExecuteWorkerAsync<CancelWorkflow>(
             async worker =>
@@ -611,7 +669,9 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                 Assert.Equal("cancelled", await handle.GetResultAsync());
                 Assert.True(activities.SawCancel);
 
-                Assert.Equal(
+                var described = await AssertHistoryAsync(
+                    handle,
+                    supported,
                     new[]
                     {
                         "WorkflowTaskCompleted",
@@ -622,64 +682,33 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
                         "ActivityTaskStarted 5 optimistic",
                         "ActivityTaskCanceled 5 optimistic",
                         "WorkflowExecutionCompleted",
-                    },
-                    (await FetchEventsAsync(handle)).Skip(3).Select(Describe));
+                    });
+                Assert.Contains("ActivityTaskCancelRequested", described);
                 await AssertReplaySucceedsAsync<CancelWorkflow>(handle);
             },
-            activities);
+            activities,
+            // Without optimistic start the cancel arrives on a heartbeat response. By default
+            // heartbeats go out at 80% of the heartbeat timeout, which a loaded machine can miss.
+            options => options.MaxHeartbeatThrottleInterval = TimeSpan.FromMilliseconds(100));
     }
 
     [Fact]
     public async Task SpeculativeAsync_TaskOutlivingBlock_IssuesNormalCommands()
     {
-        await AssertOptimisticStartSupportedAsync();
+        var supported = await OptimisticStartSupportedAsync();
         await ExecuteWorkerAsync<OutlivingTaskWorkflow>(async worker =>
         {
             var handle = await Client.StartWorkflowAsync(
                 (OutlivingTaskWorkflow wf) => wf.RunAsync(),
                 new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
             await handle.GetResultAsync();
-            var described = (await FetchEventsAsync(handle)).Select(Describe).ToList();
-            Assert.Contains("TimerStarted 1 optimistic", described);
-            Assert.Contains("TimerStarted 2", described);
-            Assert.Contains("TimerFired 2", described);
+            await AssertHistoryAsync(
+                handle,
+                supported,
+                new[] { "TimerStarted 1 optimistic", "TimerStarted 2", "TimerFired 2" },
+                (described, expected) => Assert.All(expected, e => Assert.Contains(e, described)));
             await AssertReplaySucceedsAsync<OutlivingTaskWorkflow>(handle);
         });
-    }
-
-    [Fact]
-    public async Task SpeculativeAsync_NoCapability_RunsNormally()
-    {
-        // The stock dev server does not have the optimistic start capability
-        await using var env = await Temporalio.Testing.WorkflowEnvironment.StartLocalAsync();
-        var capabilities = (await env.Client.WorkflowService.DescribeNamespaceAsync(
-            new() { Namespace = env.Client.Options.Namespace })).NamespaceInfo.Capabilities;
-        Assert.False(capabilities?.OptimisticStart ?? false);
-
-        await ExecuteWorkerAsync<ActivityAndTimerWorkflow>(
-            async worker =>
-            {
-                var handle = await env.Client.StartWorkflowAsync(
-                    (ActivityAndTimerWorkflow wf) => wf.RunAsync(),
-                    new($"wf-{Guid.NewGuid()}", worker.Options.TaskQueue!));
-                Assert.Equal("first second", await handle.GetResultAsync());
-                var events = await FetchEventsAsync(handle);
-                Assert.DoesNotContain(events, e => Describe(e).EndsWith(" optimistic"));
-                Assert.Equal(
-                    new[]
-                    {
-                        EventType.ActivityTaskScheduled,
-                        EventType.TimerStarted,
-                        EventType.ActivityTaskScheduled,
-                    },
-                    events.Select(e => e.EventType).Where(t =>
-                        t is EventType.ActivityTaskScheduled or EventType.TimerStarted));
-                // Each command is a round trip to the server
-                Assert.Equal(
-                    4, events.Count(e => e.EventType == EventType.WorkflowTaskCompleted));
-                await AssertReplaySucceedsAsync<ActivityAndTimerWorkflow>(handle);
-            },
-            client: env.Client);
     }
 
     public record ActivityTimeouts(
@@ -736,26 +765,54 @@ public class WorkflowSpeculativeTests : WorkflowEnvironmentTestBase
         await replayer.ReplayWorkflowAsync(await handle.FetchHistoryAsync());
     }
 
-    private async Task AssertOptimisticStartSupportedAsync()
+    private static void AssertNoOptimisticFlagsUnlessSupported(
+        IEnumerable<HistoryEvent> events, bool supported)
+    {
+        if (!supported)
+        {
+            Assert.DoesNotContain(events, e => Describe(e).EndsWith(" optimistic", StringComparison.Ordinal));
+        }
+    }
+
+    /// <summary>
+    /// With the capability, run <paramref name="assertSupported" /> on the described history, by
+    /// default comparing everything after the first workflow task's started event. Without it,
+    /// assert there are no optimistic flags.
+    /// </summary>
+    private static async Task<List<string>> AssertHistoryAsync(
+        WorkflowHandle handle,
+        bool supported,
+        string[] expectedIfSupported,
+        Action<List<string>, string[]>? assertSupported = null)
+    {
+        var events = await FetchEventsAsync(handle);
+        var described = events.Select(Describe).ToList();
+        if (supported)
+        {
+            (assertSupported ?? ((d, e) => Assert.Equal(e, d.Skip(3))))(described, expectedIfSupported);
+        }
+        AssertNoOptimisticFlagsUnlessSupported(events, supported);
+        return described;
+    }
+
+    private async Task<bool> OptimisticStartSupportedAsync()
     {
         var resp = await Client.WorkflowService.DescribeNamespaceAsync(
             new() { Namespace = Client.Options.Namespace });
-        Assert.True(
-            resp.NamespaceInfo.Capabilities?.OptimisticStart ?? false,
-            "Speculative block tests need a server with the optimistic start capability. " +
-            "Point TEMPORAL_TEST_CLIENT_TARGET_HOST at one.");
+        return resp.NamespaceInfo.Capabilities?.OptimisticStart ?? false;
     }
 
     private async Task ExecuteWorkerAsync<TWorkflow>(
         Func<TemporalWorker, Task> action,
         Activities? activities = null,
-        ITemporalClient? client = null)
+        Action<TemporalWorkerOptions>? configure = null)
     {
         var options = new TemporalWorkerOptions($"tq-{Guid.NewGuid()}").
             AddWorkflow<TWorkflow>().
             AddAllActivities(activities ?? new Activities());
         options.Interceptors = new[] { new XunitExceptionInterceptor() };
-        using var worker = new TemporalWorker(client ?? Client, options);
+        configure?.Invoke(options);
+        using var worker = new TemporalWorker(Client, options);
         await worker.ExecuteAsync(() => action(worker));
     }
 }
